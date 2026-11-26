@@ -9,7 +9,7 @@ kart_basligi: Girişim Sermayesi Fonu: Alt Sınır 5 Milyon TL'ye Yükseldi
 cagri: İstisna tutarınız eşiği aşıyor mu, birlikte bakalım.
 yazar: Hakan Gümüş
 yayin: 2026-10-23
-guncelleme: 2026-11-16
+guncelleme: 2026-11-26
 ---
 Teknopark kazanç istisnasından veya Ar-Ge ve tasarım indiriminden yararlanan firmaların bir kısmı, yararlandıkları tutarın %3'ünü girişim sermayesine yatırmakla yükümlüdür. Yükümlülük yeni değil; ama her yıl bir grup firma onu ya geç fark ediyor ya da yıl sonuna yetiştiremiyor. Bu yazı yükümlülüğün kimleri kapsadığını, neyin değiştiğini, yatırımın hangi yollarla yapılabileceğini ve atlanmasının bedelini anlatıyor.
 
@@ -46,6 +46,8 @@ Tutar, beyannamenin verildiği yıl pasifte geçici bir hesaba alınır; uygulam
 - **Kuluçka merkezindeki girişimlere sermaye:** Teknoloji geliştirme bölgelerinin kuluçka merkezlerinde faaliyet gösteren girişimlere, kuruluşta ya da sonradan yapılan bir sermaye artırımıyla ortak olarak sermaye koymak.
 
 Üç yol aynı sonucu doğurmaz. Fon payı en hızlı ve en az yönetim gerektiren yoldur; ama paranın hangi girişime gideceği konusunda söz hakkı vermez. Kuluçka merkezindeki bir girişime sermaye koymak ise yükümlülüğü stratejik bir yatırıma çevirebilir: şirketin kendi alanına yakın, teknolojisine ya da pazarına katkı sağlayabilecek bir girişime ortak olmak. Bunun bedeli, girişimi değerlendirme işi ve bir şirket kuruluşunun ya da sermaye artırımının gerektirdiği karar, sözleşme ve tescil adımlarıdır.
+
+Fon payı yolunda bir şart daha var: girişim sermayesi yatırım fonlarının paylarını yalnızca nitelikli yatırımcılar alabiliyor. SPK'nın 19.12.2025'te eşikleri yükseltmesiyle bazı firmalar bu yolu kullanamaz hâle gelmişti. 25.11.2026 tarihli i-SPK 37.11 sayılı İlke Kararıyla, 4691 veya 5746 sayılı Kanundan doğan yükümlülüğü karşılamak için yapılan yatırımlarda eski eşikler uygulanıyor; ancak fonun Sanayi ve Teknoloji Bakanlığınca belirlenecek kriterlere uygun olması gerekiyor. Ayrıntısı [mevzuat gündemi](/mevzuat-gundemi/) sayfamızda.
 
 Bir noktayı da gözden kaçırmamak gerekir: yükümlülük bir gider değil, bir yatırımdır. Nakit şirketten çıkar ama kaybolmaz; aktifte fon payı ya da iştirak olarak durur. Değeri artabilir de azalabilir de. Doğru zamanda planlandığında yükümlülüğün asıl maliyeti yatırımın kendisi değil, onu yönetmek için harcanan emektir.
 
