@@ -129,6 +129,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 {ek_head}
 </head>
 <body>
+<!--email_off-->
 <header class="hdr">
   <div class="wrap">
     <a class="logo" href="/">TECH CONSULTANCY</a>
@@ -169,6 +170,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<!--/email_off-->
 </body>
 </html>
 """
