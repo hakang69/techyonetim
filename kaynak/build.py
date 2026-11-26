@@ -17,7 +17,7 @@ KAYNAK = os.path.join(KOK, "kaynak")
 YAYIN = os.path.join(KOK, "public")
 SITE = "https://techyonetim.com"
 MARKA = "Tech Consultancy"
-UNVAN = "Tech Yönetim ve Finansal Danışmanlık Ltd. Şti."
+UNVAN = "Tech Yönetim ve Finansal Danışmanlık Hizmetleri Limited Şirketi"
 ADRES = "Cevizli Mah. Zuhal Cad. No: 46E, Ritim İstanbul A5 Blok D:4 Kat:2, 34846 Maltepe / İstanbul"
 TELEFON = "+90 535 573 02 69"
 EPOSTA = "info@techyonetim.com"
@@ -686,7 +686,7 @@ def main():
         print("yazıldı:", yaz(yol, icerik))
         harita.append((yol, bugun))
     for yol, baslik, aciklama, kirinti, ad in [
-        ("/kvkk/", "KVKK Aydınlatma Metni", "Tech Yönetim ve Finansal Danışmanlık Ltd. Şti. kişisel verilerin korunması aydınlatma metni.", "KVKK Aydınlatma Metni", "kvkk.html"),
+        ("/kvkk/", "KVKK Aydınlatma Metni", "Tech Yönetim ve Finansal Danışmanlık Hizmetleri Limited Şirketi kişisel verilerin korunması aydınlatma metni.", "KVKK Aydınlatma Metni", "kvkk.html"),
         ("/gizlilik/", "Gizlilik Politikası", "techyonetim.com gizlilik politikası: çerez, izleme aracı ve dış kaynak kullanımı.", "Gizlilik Politikası", "gizlilik.html"),
     ]:
         yol, icerik = bolum_sayfasi(yol, baslik, aciklama, kirinti, ad, robots="noindex,follow")
