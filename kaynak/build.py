@@ -21,7 +21,7 @@ UNVAN = "Tech Yönetim ve Finansal Danışmanlık Hizmetleri Limited Şirketi"
 ADRES = "Cevizli Mah. Zuhal Cad. No: 46E, Ritim İstanbul A5 Blok D:4 Kat:2, 34846 Maltepe / İstanbul"
 TELEFON = "+90 535 573 02 69"
 EPOSTA = "info@techyonetim.com"
-PAYLASIM_GORSELI = SITE + "/og-image.png"
+PAYLASIM_GORSELI = SITE + "/og-image.png?v=20261204"
 
 
 def e(metin):
@@ -107,9 +107,9 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 <title>{e(baslik)}</title>
 <meta name="description" content="{e(aciklama)}">
 <link rel="canonical" href="{adres}">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=20261204" sizes="any">
+<link rel="icon" href="/favicon.svg?v=20261204" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="{og_turu}">
