@@ -10,7 +10,7 @@ guncelleme: 2026-11-17
 - **Henüz teknoparkta değilseniz:** [Teknoparka geçiş](/teknoparka-gecis/) sayfamız, geçişin ne kazandıracağını ve hangi adımlardan oluştuğunu anlatıyor.
 - **Üretim veya ticaret şirketiyseniz:** [Geleneksel şirketler için teknopark](/geleneksel-sirketler-icin-teknopark/) sayfamız, Ar-Ge ekibinizin ayrı bir yapıyla teknoparka taşınmasını anlatıyor.
 - **Zaten içerideyseniz:** [Teknoparktaki şirketler](/teknoparktaki-sirketler/) sayfamız, kullanılmayan hakları ve riskli uygulamaları nasıl bulduğumuzu anlatıyor.
-- **Kısa bir ön kontrol için:** [Uygunluk kontrolü](/uygunluk-kontrolu/) dört soruda eşikleri gösteriyor.
+- **Kısa bir ön kontrol için:** Teknoparktaysanız [Zincir uyum taraması](/zincir-uyum-taramasi/) sekiz soruda proje, sözleşme, fatura ve istisna zincirini tarıyor; henüz değilseniz [Uygunluk kontrolü](/uygunluk-kontrolu/) dört soruda eşikleri gösteriyor.
 
 ## Çalışma ilkelerimiz
 

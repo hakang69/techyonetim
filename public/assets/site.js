@@ -1,4 +1,4 @@
-/* techyonetim.com — ortak betik: eski çapa yönlendirmesi, uygunluk aracı, iletişim formu. */
+/* techyonetim.com — ortak betik: eski çapa yönlendirmesi, uygunluk aracı, zincir uyum taraması, iletişim formu. */
 
 /* Eski tek sayfa çapaları yeni sayfalara gider */
 (function () {
@@ -229,4 +229,337 @@ window.__W3F_KEY = "e81f0fe0-5545-4715-a674-ab74153f4ccb";
         say(btn, "Gönderilemedi. Lütfen " + ALICI + " adresine yazın veya " + TEL + " numarasını arayın.", "#b4232a");
       });
   }, true);
+})();
+
+/* =================================================================
+   ZİNCİR UYUM TARAMASI — ortak tanımlar (araç ve iletişim formu birlikte kullanır).
+   Cevaplar tarayıcıdan çıkmaz; localStorage/sessionStorage kullanılmaz.
+   Görüşme talebinde cevaplar /iletisim/#zut=… çapasıyla taşınır; çapa sunucuya gönderilmez.
+   Puan gösterilmez: aralık durumu uygulama cevaplarından, genel hüküm aralık durumlarından çıkar.
+   ================================================================= */
+var ZT_ARALIK = [
+  { no: "1", from: "İş modeli", to: "Onaylı proje", ad: "Proje ve iş modeli" },
+  { no: "2", from: "Onaylı proje", to: "Müşteri sözleşmesi", ad: "Sözleşme ve proje" },
+  { no: "3", from: "Müşteri sözleşmesi", to: "Fatura", ad: "Fatura ve sözleşme" },
+  { no: "4", from: "Fatura", to: "Muhasebe kaydı", ad: "Kayıt ve fatura" },
+  { no: "5", from: "Muhasebe kaydı", to: "İstisna beyanı", ad: "İstisna hesabı" }
+];
+
+var ZT_SORULAR = [
+  { id: "olcek", k: "o", tip: "tek", kisa: "Teknoparktaki personel", baslik: "Teknoparktaki şirketinizde kaç kişi çalışıyor?", secenek: [
+    { v: "mikro", t: "10'dan az" }, { v: "kucuk", t: "10 – 24" }, { v: "orta", t: "25 – 99" }, { v: "buyuk", t: "100 ve üzeri" } ] },
+  { id: "proje", k: "p", tip: "tek", kisa: "Aktif proje sayısı", baslik: "Kaç aktif projeniz var?", secenek: [
+    { v: "p1", t: "1 proje" },
+    { v: "p2", t: "2 – 3 proje", p: { 4: 1 }, n: { 4: "Birden fazla projede ortak giderlerin projelere dağıtılması gerekir." } },
+    { v: "p4", t: "4 – 9 proje", p: { 4: 2, 1: 1 }, n: { 4: "Proje sayısı arttıkça ortak gider dağıtımı ve proje ayrımı zorlaşır.", 1: "Çok projede satılan işin hangi projeye ait olduğu daha sık sorulur." } },
+    { v: "p10", t: "10 ve üzeri", p: { 4: 3, 1: 1 }, n: { 4: "Proje sayısı arttıkça ortak gider dağıtımı ve proje ayrımı zorlaşır.", 1: "Çok projede satılan işin hangi projeye ait olduğu daha sık sorulur." } } ] },
+  { id: "gelir", k: "g", tip: "coklu", kisa: "Gelir yolları", baslik: "Geliriniz hangi yollarla geliyor?", ipucu: "Birden fazla seçebilirsiniz.", secenek: [
+    { v: "ozel", t: "Müşteriye özel yazılım geliştirme", p: { 2: 1 }, n: { 2: "Müşteriye özel işlerde her sözleşmenin bir projeye bağlanması gerekir." } },
+    { v: "lisans", t: "Lisans satışı" },
+    { v: "saas", t: "Abonelik (SaaS)", p: { 1: 2, 5: 1 }, n: { 1: "Abonelik geliri proje kapandıktan sonra da sürer; hangi projeye ait olduğu belirsizleşebilir.", 5: "Abonelik içindeki üçüncü taraf bulut maliyetinin istisna hesabında ayrıştırılması gerekir." } },
+    { v: "paket", t: "Donanımla birlikte paket satış", p: { 3: 2, 5: 1 }, n: { 3: "Paket satışta donanım, yazılım ve hizmet bedelinin ayrıştırılması gerekir.", 5: "Donanım bedeli istisna kapsamı dışında kalabilir." } },
+    { v: "saha", t: "Kurulum, bakım ve destek hizmeti", p: { 2: 2, 5: 1 }, n: { 2: "Müşteri sahasında yapılan işler, bölgede yürütülen faaliyet şartıyla birlikte değerlendirilir.", 5: "Bölge dışında yapılan iş istisna hesabında ayrıca ele alınır." } },
+    { v: "yurtdisi", t: "Yurt dışı müşteri ya da grup şirketi", p: { 2: 2, 3: 1 }, n: { 2: "Yurt dışı ve grup içi işlerde fikri mülkiyet ve sözleşmenin tarafı belirleyicidir.", 3: "Grup içi faturaların bedeli ve dayanağı ayrıca sorgulanır." } } ] },
+  { id: "sozlesme", k: "s", tip: "ters", kisa: "Sözleşmelerde açıkça yazanlar", baslik: "Müşteri sözleşmeleriniz hangilerini açıkça yazıyor?", ipucu: "Birden fazla seçebilirsiniz.", secenek: [
+    { v: "proje", t: "İşin hangi projeye ait olduğu", eksik: { 2: 2 }, n: { 2: "Sözleşmeler işin hangi projeye ait olduğunu yazmıyor." } },
+    { v: "yer", t: "İşin yapılacağı yer", eksik: { 2: 2 }, n: { 2: "Sözleşmeler işin nerede yapılacağını yazmıyor." } },
+    { v: "fm", t: "Fikri mülkiyetin kimde kalacağı", eksik: { 2: 1 }, n: { 2: "Sözleşmeler fikri mülkiyetin kimde kalacağını yazmıyor." } },
+    { v: "bedel", t: "Bedelin kalemlere ayrılması", eksik: { 3: 2 }, n: { 3: "Sözleşmelerde bedel kalemlere ayrılmıyor." } },
+    { v: "hicbiri", t: "Hiçbiri", tekil: true } ] },
+  { id: "takip", k: "t", tip: "tek", kisa: "Projelerin muhasebede izlenmesi", baslik: "Projeler muhasebede nasıl izleniyor?", secenek: [
+    { v: "ayri", t: "Her projenin geliri ve gideri ayrı (proje kodu ya da masraf merkezi)" },
+    { v: "gelir", t: "Yalnız satış faturaları projeye bağlanıyor", p: { 4: 2 }, n: { 4: "Giderler projelere bağlanmıyor; proje kazancı eksik izleniyor." } },
+    { v: "yilsonu", t: "Yıl sonunda bir tabloyla ayrılıyor", p: { 4: 3, 5: 1 }, n: { 4: "Proje ayrımı yıl sonunda tabloyla yapılıyor; kayıtla desteklenmiyor.", 5: "İstisna hesabının dayanağı yıl içi kayıtlarda görünmüyor." } },
+    { v: "yok", t: "Ayrı izlenmiyor", p: { 4: 4, 5: 2 }, n: { 4: "Projeler muhasebede ayrı izlenmiyor; proje kazancı tahminle hesaplanıyor.", 5: "İstisna hesabının proje bazında dayanağı yok." } } ] },
+  { id: "dagitim", k: "d", tip: "tek", kisa: "Ortak gider dağıtımı", baslik: "Ortak giderler projelere nasıl dağıtılıyor?", secenek: [
+    { v: "anahtar", t: "Yazılı bir anahtarla, her dönem aynı biçimde" },
+    { v: "degisken", t: "Her dönem farklı bir yöntemle", p: { 4: 3 }, n: { 4: "Ortak gider dağıtımı dönemden döneme değişiyor." } },
+    { v: "yok", t: "Dağıtılmıyor", p: { 4: 3, 5: 1 }, n: { 4: "Ortak giderler projelere ve istisna dışı faaliyetlere dağıtılmıyor.", 5: "Dağıtılmayan gider istisna kazancını olduğundan farklı gösterir." } },
+    { v: "bilinmiyor", t: "Bilmiyorum", p: { 4: 2 }, n: { 4: "Ortak gider dağıtımının nasıl yapıldığı bilinmiyor." } } ] },
+  { id: "sure", k: "r", tip: "tek", kisa: "Faturaların proje süresiyle karşılaştırılması", baslik: "İstisna hesabına giren faturalar proje süresiyle karşılaştırılıyor mu?", secenek: [
+    { v: "her", t: "Her fatura proje başlangıç ve bitiş tarihleriyle kontrol ediliyor" },
+    { v: "yilsonu", t: "Yıl sonunda toplu olarak bakılıyor", p: { 5: 2 }, n: { 5: "Faturaların proje süresiyle ilişkisine yalnız yıl sonunda bakılıyor." } },
+    { v: "hayir", t: "Kontrol edilmiyor", p: { 5: 4, 3: 1 }, n: { 5: "Faturaların proje süresi içinde kesilip kesilmediği kontrol edilmiyor.", 3: "Proje bitişinden sonra kesilen faturaların hangi işe ait olduğu belirsiz kalabilir." } },
+    { v: "bilinmiyor", t: "Bilmiyorum", p: { 5: 3 }, n: { 5: "Faturaların proje süresiyle karşılaştırılıp karşılaştırılmadığı bilinmiyor." } } ] },
+  { id: "olay", k: "y", tip: "coklu", kisa: "Son 12 ayda yaşananlar", baslik: "Son 12 ayda hangileri yaşandı?", ipucu: "Birden fazla seçebilirsiniz.", secenek: [
+    { v: "belge", t: "Proje dönem raporu ya da puantaj gecikti, eksik kaldı", p: { 5: 2 }, n: { 5: "Proje belgeleri gecikiyor ya da eksik kalıyor." } },
+    { v: "personel", t: "Portaldaki personel listesi ile bordro farklı çıktı", p: { 5: 2 }, n: { 5: "Portaldaki personel listesi ile bordro arasında fark çıktı." } },
+    { v: "fatura", t: "Bir faturanın hangi projeye ait olduğu soruldu", p: { 4: 2, 1: 1 }, n: { 4: "Faturaların hangi projeye ait olduğu sorgulandı.", 1: "Satılan işle proje arasındaki bağ sorgulandı." } },
+    { v: "gider", t: "Ortak gider dağıtımı düzeltildi", p: { 4: 2 }, n: { 4: "Ortak gider dağıtımı sonradan düzeltildi." } },
+    { v: "istisna", t: "İstisna hesabı yeniden yapıldı", p: { 5: 3 }, n: { 5: "İstisna hesabı yeniden yapıldı." } },
+    { v: "saha", t: "Müşteri sahasında yapılan iş sorgulandı", p: { 2: 3 }, n: { 2: "Müşteri sahasında yapılan iş sorgulandı." } },
+    { v: "hicbiri", t: "Hiçbiri", tekil: true } ] }
+];
+
+/* Yapı soruları (ölçek, proje sayısı, gelir yolu) nedenlere girer ama bir aralığın durumunu tek başına değiştirmez. */
+var ZT_YAPI = { olcek: true, proje: true, gelir: true };
+function ztVar(a, v) { return Array.isArray(a) && a.indexOf(v) >= 0; }
+function ztYok(a, v) { return Array.isArray(a) && (a.indexOf("hicbiri") >= 0 || a.indexOf(v) < 0); }
+var ZT_EK = [
+  { kosul: function (c) { return ztVar(c.gelir, "saha") && ztYok(c.sozlesme, "yer"); }, p: { 2: 1 }, n: { 2: "Kurulum ve destek işi yapılıyor, ama sözleşmeler işin yerini yazmıyor." } },
+  { kosul: function (c) { return ztVar(c.gelir, "yurtdisi") && ztYok(c.sozlesme, "fm"); }, p: { 2: 2 }, n: { 2: "Yurt dışı ya da grup içi iş var, ama sözleşmeler fikri mülkiyeti yazmıyor." } },
+  { kosul: function (c) { return ztVar(c.gelir, "paket") && ztYok(c.sozlesme, "bedel"); }, p: { 3: 2 }, n: { 3: "Paket satış var, ama sözleşmelerde bedel kalemlere ayrılmıyor." } }
+];
+
+function ztDegerlendir(c) {
+  var puan = {}, uyg = {}, neden = {};
+  ZT_ARALIK.forEach(function (g) { puan[g.no] = 0; uyg[g.no] = 0; neden[g.no] = []; });
+  function ekle(p, n, uygulama) {
+    for (var g in p || {}) {
+      puan[g] += p[g];
+      if (uygulama) uyg[g] += p[g];
+      if (n && n[g] && neden[g].indexOf(n[g]) < 0) neden[g].push(n[g]);
+    }
+  }
+  ZT_SORULAR.forEach(function (q) {
+    var a = c[q.id], uygulama = !ZT_YAPI[q.id];
+    if (a == null) return;
+    q.secenek.forEach(function (o) {
+      if (o.tekil) return;
+      if (q.tip === "tek" && o.v === a) ekle(o.p, o.n, uygulama);
+      if (q.tip === "coklu" && ztVar(a, o.v)) ekle(o.p, o.n, uygulama);
+      if (q.tip === "ters" && ztYok(a, o.v)) ekle(o.eksik, o.n, uygulama);
+    });
+  });
+  ZT_EK.forEach(function (b) { if (b.kosul(c)) ekle(b.p, b.n, true); });
+  var durum = {}, nK = 0, nD = 0, yapi = 0;
+  ZT_ARALIK.forEach(function (g) {
+    var u = uyg[g.no];
+    durum[g.no] = u === 0 ? "iyi" : u <= 2 ? "dikkat" : "kopuk";
+    if (durum[g.no] === "kopuk") nK++; else if (durum[g.no] === "dikkat") nD++;
+    yapi += puan[g.no] - u;
+  });
+  var agirlik = 2 * nK + nD;
+  var isaretli = ZT_ARALIK.filter(function (g) { return uyg[g.no] > 0; }).sort(function (x, y) {
+    return (uyg[y.no] - uyg[x.no]) || (puan[y.no] - puan[x.no]) || (x.no - y.no);
+  });
+  return {
+    puan: puan, uyg: uyg, neden: neden, durum: durum, nK: nK, nD: nD, nI: ZT_ARALIK.length - nK - nD, yapi: yapi,
+    bant: agirlik >= 4 ? "kopuk" : agirlik >= 1 ? "dikkat" : "iyi",
+    isaretli: isaretli, oncelik: isaretli.slice(0, 3).map(function (g) { return g.no; })
+  };
+}
+
+var ZT_BANT = {
+  iyi: { etiket: "Kopukluk işareti yok", baslik: "Projeniz, sözleşmeniz ve faturanız büyük ölçüde aynı şeyi söylüyor",
+    ozet: "Cevaplarınızda zinciri koparan bir işaret görmedik. Bu düzenin yıl boyunca korunması, yıl sonundaki hesap kadar önemlidir." },
+  dikkat: { etiket: "Bazı aralıklar dikkat istiyor", baslik: "Zincirin bazı aralıklarında kopukluk olabilir",
+    ozet: "Hangi aralıklar olduğunu ve nedenini aşağıda görebilirsiniz. Bu aralıklara kurumlar vergisi beyanından önce bakılmasında yarar var." },
+  kopuk: { etiket: "Birden fazla aralıkta sorun", baslik: "Zincirin birden fazla aralığında kopukluk görünüyor",
+    ozet: "Bu tablo, istisna hesabının dayanağını incelemede göstermeyi zorlaştırır. Kurumlar vergisi beyanından önce bakılmasını öneririz." }
+};
+var ZT_DURUM = { iyi: "İşaret yok", dikkat: "Dikkat", kopuk: "Kopukluk" };
+var ZT_ADIM = {
+  iyi: { h: "İstisna uyumu ve risk takibi", p: "Zinciriniz düzenli görünüyor. Bu düzeni yıl içi kayıt kontrolü ve yükümlülük takvimiyle sürekli izleyebiliriz.",
+    link: ["/hizmetler/istisna-uyumu/", "Hizmetin kapsamı"] },
+  dikkat: { h: "Verim ve Uyum Taraması", p: "Mevcut uygulamanızın bir kesitini alırız: sözleşme ve faturaları proje ve istisna hesabıyla eşler, kopukluğun nerede olduğunu öncelik sırasıyla gösteririz.",
+    link: ["/teknoparktaki-sirketler/", "Taramanın kapsamı"] },
+  kopuk: { h: "Beyan öncesi Verim ve Uyum Taraması", p: "Kopukluk birden fazla aralıkta görünüyor. Taramanın kurumlar vergisi beyanından önce yapılmasını öneririz; bulgular mali müşavirinizle birlikte ele alınır.",
+    link: ["/teknoparktaki-sirketler/", "Taramanın kapsamı"] }
+};
+var ZT_MIKRO = { h: "Kendi ekibinizle izleyin", p: "On kişinin altındaki yapılarda zincir genellikle kısadır; işaretli aralıkları kendi ekibiniz ve mali müşavirinizle izlemeniz yeterli olabilir. Çalışma modelimiz sürekli yürütülen programlar üzerine kurulu; ekibiniz büyüdüğünde yeniden bakalım." };
+
+function ztDolu(a) { return a != null && (!Array.isArray(a) || a.length > 0); }
+function ztTamam(c) { return ZT_SORULAR.every(function (q) { return ztDolu(c[q.id]); }); }
+function ztKod(c) {
+  return ZT_SORULAR.filter(function (q) { return ztDolu(c[q.id]); })
+    .map(function (q) { return q.k + ":" + (Array.isArray(c[q.id]) ? c[q.id].join(".") : c[q.id]); }).join(",");
+}
+function ztCoz(s) {
+  var c = {};
+  s.split(",").forEach(function (parca) {
+    var kv = parca.split(":"), q = ZT_SORULAR.filter(function (x) { return x.k === kv[0]; })[0];
+    if (!q || !kv[1]) return;
+    var gecerli = q.secenek.map(function (o) { return o.v; });
+    if (q.tip === "tek") { if (gecerli.indexOf(kv[1]) >= 0) c[q.id] = kv[1]; return; }
+    var d = kv[1].split(".").filter(function (v) { return gecerli.indexOf(v) >= 0; });
+    if (d.length) c[q.id] = d;
+  });
+  return c;
+}
+function ztCevapMetni(q, a) {
+  var et = function (v) { return q.secenek.filter(function (o) { return o.v === v; })[0].t; };
+  return Array.isArray(a) ? a.map(et).join("; ") : et(a);
+}
+
+/* ZİNCİR UYUM TARAMASI — araç */
+(function () {
+  var kart = document.getElementById("zt-kart");
+  if (!kart) return;
+  var IS = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var NOT_ILK = document.getElementById("zt-zincir-not").textContent;
+  var adim = 0, c = {}, bitti = false, zamanlayici = null;
+  function $(id) { return document.getElementById(id); }
+  function odakla(el) { if (el) try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+
+  function soruCiz(gecis) {
+    var etkin = document.activeElement, odakIcerde = kart.contains(etkin);
+    var odakV = odakIcerde && etkin.getAttribute ? (etkin.getAttribute("data-v") || etkin.getAttribute("data-eylem")) : null;
+    var q = ZT_SORULAR[adim], n = ZT_SORULAR.length, a = c[q.id], coklu = q.tip !== "tek";
+    var secili = function (v) { return coklu ? ztVar(a, v) : a === v; };
+    var son = adim === n - 1, ilerle = ztDolu(a);
+    kart.innerHTML = '<div class="' + (gecis ? "zt-gecis" : "") + '">' +
+      '<div class="zt-ilerleme"><span>Soru ' + (adim + 1) + ' / ' + n + '</span><div class="zt-cubuk"><i style="width:' + Math.max(4, adim / n * 100) + '%"></i></div></div>' +
+      '<h4 class="zt-soru" id="zt-soru" tabindex="-1">' + q.baslik + '</h4>' +
+      (q.ipucu ? '<p class="zt-ipucu">' + q.ipucu + '</p>' : '') +
+      '<div class="zt-secenekler" role="' + (coklu ? "group" : "radiogroup") + '" aria-labelledby="zt-soru">' +
+      q.secenek.map(function (o) {
+        return '<button type="button" class="zt-sec' + (coklu ? " coklu" : "") + '" data-v="' + o.v + '" role="' + (coklu ? "checkbox" : "radio") +
+          '" aria-checked="' + secili(o.v) + '"><span class="zt-isaret">' + IS + '</span><span>' + o.t + '</span></button>';
+      }).join("") + '</div>' +
+      '<div class="zt-alt-satir">' +
+      (adim > 0 ? '<button type="button" class="zt-metin-btn" data-eylem="geri">← Geri</button>' : '<span></span>') +
+      (coklu || ilerle ? '<button type="button" class="btn btn-p" data-eylem="ileri"' + (ilerle ? '' : ' disabled') + '>' + (son ? "Sonucu gör" : "Devam") + ' →</button>' : '') +
+      '</div></div>';
+    if (!odakIcerde) return;
+    if (gecis) odakla($("zt-soru"));
+    else if (odakV) odakla(kart.querySelector('[data-v="' + odakV + '"], [data-eylem="' + odakV + '"]'));
+  }
+
+  function sec(q, v) {
+    if (q.tip === "tek") {
+      c[q.id] = v;
+      soruCiz(false);
+      clearTimeout(zamanlayici);
+      zamanlayici = setTimeout(ileri, 260);
+      return;
+    }
+    var a = (c[q.id] || []).slice();
+    if (v === "hicbiri") a = ztVar(a, v) ? [] : [v];
+    else {
+      a = a.filter(function (x) { return x !== "hicbiri"; });
+      a = ztVar(a, v) ? a.filter(function (x) { return x !== v; }) : a.concat(v);
+    }
+    c[q.id] = a;
+    soruCiz(false);
+  }
+
+  function ileri() {
+    clearTimeout(zamanlayici);
+    if (!ztDolu(c[ZT_SORULAR[adim].id])) return;
+    if (adim < ZT_SORULAR.length - 1) { adim++; soruCiz(true); }
+    else { bitti = true; sonucCiz(); }
+  }
+
+  function zinciriSifirla() {
+    document.querySelectorAll(".zt-aralik[data-g]").forEach(function (li) {
+      li.className = "zt-aralik";
+      var s = li.querySelector(".zt-durum"); s.className = "zt-durum"; s.textContent = "";
+    });
+    $("zt-zincir-not").textContent = NOT_ILK;
+    ZT_ARALIK.forEach(function (g) { var k = $("zt-k" + g.no); if (k) k.classList.remove("oncelikli"); });
+  }
+
+  function sonucCiz() {
+    var odakIcerde = kart.contains(document.activeElement);
+    var r = ztDegerlendir(c), B = ZT_BANT[r.bant], mikro = c.olcek === "mikro", kod = ztKod(c);
+    var sayac = [["kopuk", r.nK, "kopukluk"], ["dikkat", r.nD, "dikkat"], ["iyi", r.nI, "işaret yok"]]
+      .filter(function (x) { return x[1] > 0; })
+      .map(function (x) { return '<li class="' + x[0] + '">' + x[1] + ' aralıkta ' + x[2] + '</li>'; }).join("");
+    var not = r.yapi >= 5 && r.bant !== "kopuk"
+      ? '<p class="zt-not">Proje sayınız ve gelir yollarınız zinciri uzatıyor. Bu yapıda düzenin yıl boyunca korunması daha çok emek ister; kontrolü yıl sonuna bırakmamak önemli.</p>' : '';
+    kart.innerHTML = '<div class="zt-sonuc zt-gecis">' +
+      '<span class="zt-hukum ' + r.bant + '">' + B.etiket + '</span>' +
+      '<h4 id="zt-sonuc-baslik" tabindex="-1">' + B.baslik + '</h4><p>' + B.ozet + '</p>' +
+      '<ul class="zt-sayac" aria-label="Aralıkların durumu">' + sayac + '</ul>' + not +
+      '<div class="zt-eylem">' +
+        '<a class="btn btn-p" href="/iletisim/#zut=' + kod + '">Bu sonuçla görüşme talep edin →</a>' +
+        '<button type="button" class="btn btn-s" data-eylem="kopyala">Sonucu kopyala</button>' +
+        '<button type="button" class="zt-metin-btn" data-eylem="bastan">Yeniden başla</button>' +
+      '</div>' +
+      '<p class="zt-mini" id="zt-mesaj" hidden></p>' +
+      '<textarea class="zt-kopya" id="zt-kopya" readonly hidden aria-label="Sonuç metni"></textarea>' +
+      '<p class="zt-mini">Cevaplarınız iletişim formundaki mesaj alanına aktarılır; formu siz göndermedikçe hiçbir yere iletilmez.</p>' +
+      '</div>';
+
+    document.querySelectorAll(".zt-aralik[data-g]").forEach(function (li) {
+      var d = r.durum[li.getAttribute("data-g")], s = li.querySelector(".zt-durum");
+      li.className = "zt-aralik " + d; s.className = "zt-durum " + d; s.textContent = ZT_DURUM[d];
+    });
+    $("zt-zincir-not").textContent = "Durumlar cevaplarınıza göre işaretlendi; belge incelemesinin yerine geçmez.";
+
+    $("zt-neden").innerHTML = r.isaretli.length ? r.isaretli.map(function (g) {
+      var d = r.durum[g.no];
+      return '<div class="zt-neden-oge ' + d + '"><h3>' + g.no + ' · ' + g.from + ' → ' + g.to + ': ' + ZT_DURUM[d] + '</h3><ul>' +
+        r.neden[g.no].map(function (w) { return '<li>' + w + '</li>'; }).join("") + '</ul></div>';
+    }).join("") : '<p>Cevaplarınızda zinciri koparan bir işaret görmedik.</p>';
+
+    var A = mikro ? ZT_MIKRO : ZT_ADIM[r.bant];
+    var onc = r.oncelik.length ? '<p>Öncelikli kontroller aşağıdaki kartlarda işaretli: ' +
+      r.oncelik.map(function (no) { return '<a href="#zt-k' + no + '">' + no + ' · ' + ZT_ARALIK[no - 1].ad + '</a>'; }).join(", ") + '.</p>' : '';
+    $("zt-adim").innerHTML = '<span class="pill">Size uygun ilk adım</span><h3>' + A.h + '</h3><p>' + A.p + '</p>' + onc +
+      '<div class="seg-cta">' +
+        '<a class="btn ' + (mikro ? "btn-g" : "btn-a") + '" href="/iletisim/#zut=' + kod + '">Durum analizi talep edin</a>' +
+        (A.link ? '<a class="btn btn-g" href="' + A.link[0] + '">' + A.link[1] + '</a>' : '') +
+      '</div>' +
+      '<p class="zt-uyari">Bu sonuç yalnız cevaplarınıza dayanan bir ön değerlendirmedir; belge incelemesinin yerine geçmez ve vergisel sonuç doğurmaz.</p>';
+    $("zt-ayrinti").hidden = false;
+    ZT_ARALIK.forEach(function (g) { var k = $("zt-k" + g.no); if (k) k.classList.toggle("oncelikli", r.oncelik.indexOf(g.no) >= 0); });
+
+    var ust = kart.getBoundingClientRect().top;
+    if (ust < 80) window.scrollBy({ top: ust - 96, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (odakIcerde) odakla($("zt-sonuc-baslik"));
+  }
+
+  function kopyala() {
+    var r = ztDegerlendir(c), mesaj = $("zt-mesaj"), kutu = $("zt-kopya");
+    var satir = ["Zincir uyum taraması sonucu (" + new Date().toLocaleDateString("tr-TR") + ")", ZT_BANT[r.bant].etiket, "", "Zincirde durum:"];
+    ZT_ARALIK.forEach(function (g) { satir.push(g.no + " · " + g.from + " → " + g.to + ": " + ZT_DURUM[r.durum[g.no]]); });
+    if (r.oncelik.length) satir.push("", "Öncelikli kontroller: " + r.oncelik.map(function (no) { return ZT_ARALIK[no - 1].ad; }).join(", "));
+    satir.push("", "Önerilen ilk adım: " + (c.olcek === "mikro" ? ZT_MIKRO.h : ZT_ADIM[r.bant].h), "",
+      "Bu sonuç yalnız cevaplara dayanan bir ön değerlendirmedir; vergisel sonuç doğurmaz.", "https://techyonetim.com/zincir-uyum-taramasi/");
+    var metin = satir.join("\n");
+    var yedek = function () {
+      kutu.value = metin; kutu.hidden = false; kutu.focus(); kutu.select();
+      mesaj.textContent = "Otomatik kopyalama açılmadı. Metin seçili; kopyalayıp kendi dosyanıza yapıştırabilirsiniz."; mesaj.hidden = false;
+    };
+    try {
+      navigator.clipboard.writeText(metin).then(function () { kutu.hidden = true; mesaj.textContent = "Sonuç panoya kopyalandı."; mesaj.hidden = false; }, yedek);
+    } catch (e) { yedek(); }
+  }
+
+  kart.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-v], [data-eylem]") : null;
+    if (!b || b.disabled) return;
+    var eylem = b.getAttribute("data-eylem");
+    if (b.hasAttribute("data-v") && !bitti) return sec(ZT_SORULAR[adim], b.getAttribute("data-v"));
+    if (eylem === "ileri") return ileri();
+    if (eylem === "geri") { clearTimeout(zamanlayici); adim--; return soruCiz(true); }
+    if (eylem === "kopyala") return kopyala();
+    if (eylem === "bastan") {
+      adim = 0; c = {}; bitti = false;
+      $("zt-ayrinti").hidden = true; zinciriSifirla(); soruCiz(true);
+      odakla($("zt-soru"));
+    }
+  });
+  soruCiz(false);
+})();
+
+/* Zincir uyum taramasından gelindiyse: sonucu ve cevapları mesaj alanına yaz, çapayı adres çubuğundan sil.
+   Çapa (#) sunucuya gönderilmez; veri yalnızca ziyaretçi formu gönderirse bize ulaşır. */
+(function () {
+  var m = /^#zut=([a-z0-9:,.]+)$/.exec(location.hash);
+  var mesaj = document.getElementById("f-mesaj");
+  if (!m || !mesaj) return;
+  if (window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  var c = ztCoz(m[1]);
+  if (!ztTamam(c)) return;
+  var r = ztDegerlendir(c);
+  var satir = ["Zincir uyum taraması sonucum: " + ZT_BANT[r.bant].etiket + ".", ""];
+  ZT_ARALIK.forEach(function (g) { satir.push(g.no + " · " + g.ad + ": " + ZT_DURUM[r.durum[g.no]]); });
+  satir.push("", "Cevaplarım:");
+  ZT_SORULAR.forEach(function (q) { satir.push("- " + q.kisa + ": " + ztCevapMetni(q, c[q.id])); });
+  if (!mesaj.value) mesaj.value = satir.join("\n") + "\n\n";
+  var secim = function (id, metin) {
+    var el = document.getElementById(id);
+    if (el) for (var i = 0; i < el.options.length; i++) if (el.options[i].text === metin) { el.selectedIndex = i; break; }
+  };
+  secim("f-per", ztCevapMetni(ZT_SORULAR[0], c.olcek));
+  secim("f-konu", "İstisna uyumu ve risk takibi");
+  var not = document.createElement("p");
+  not.id = "zut-not";
+  not.textContent = "Zincir uyum taramasındaki sonucunuz ve cevaplarınız mesaj alanına eklendi. Göndermeden önce düzenleyebilir ya da silebilirsiniz; formu siz göndermedikçe hiçbir yere iletilmez.";
+  not.style.cssText = "margin: 0 0 16px; font-size: 13.5px; line-height: 1.55; color: var(--tan); background: var(--tan-soft); border-radius: 12px; padding: 12px 14px;";
+  var alanlar = document.querySelector('[data-r="fields"]');
+  if (alanlar) alanlar.parentNode.insertBefore(not, alanlar);
 })();

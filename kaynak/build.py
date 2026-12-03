@@ -136,7 +136,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
     <nav class="nav" aria-label="Ana menü">
       {nav_link("/hizmetler/", "Hizmetler")}
       {nav_link("/#surec", "Süreç")}
-      {nav_link("/uygunluk-kontrolu/", "Uygunluk")}
+      {nav_link("/zincir-uyum-taramasi/", "Uyum taraması")}
       {nav_link("/mevzuat-gundemi/", "Mevzuat")}
       {nav_link("/rehber/", "Rehber")}
       {nav_link("/hakkimizda/", "Hakkımızda")}
@@ -161,6 +161,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
       <a href="/geleneksel-sirketler-icin-teknopark/">Geleneksel şirketler için teknopark</a>
       <a href="/teknoparktaki-sirketler/">Teknoparktaki şirketler</a>
       <a href="/hizmetler/">Hizmetler</a>
+      <a href="/zincir-uyum-taramasi/">Zincir uyum taraması</a>
       <a href="/uygunluk-kontrolu/">Uygunluk kontrolü</a>
       <a href="/teknopark-tesvikleri/">Teknopark teşvikleri</a>
       <a href="/mevzuat-gundemi/">Mevzuat gündemi</a>
@@ -307,6 +308,16 @@ FIRMA_LD = {
 SITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "name": MARKA,
            "alternateName": ["Tech Consultancy", "techyonetim.com"], "url": SITE + "/", "inLanguage": "tr-TR"}
 
+# İkinci çağrı düğmesi: teknoparktaki şirkete zincir uyum taraması, henüz girmemiş şirkete eşik kontrolü.
+ZINCIR_TARAMA_SAYFALARI = {"teknoparktaki-sirketler", "portal-raporlama", "istisna-uyumu", "finansal-yonetim"}
+
+
+def ikinci_cagri(slug):
+    if slug in ZINCIR_TARAMA_SAYFALARI:
+        return '<a class="btn btn-g" href="/zincir-uyum-taramasi/">Zincir uyum taraması</a>'
+    return '<a class="btn btn-g" href="/uygunluk-kontrolu/">Uygunluğunuzu kontrol edin</a>'
+
+
 ANA_SAYFA_PARCALARI = ["01-giris.html", "02-hizmetler.html", "03-surec.html", "04-kim-icin.html", "05-uygunluk-ozet.html",
                        "06-tesvikler.html", "07-mevzuat.html", "08-rehber.html", "09-danismanlar.html",
                        "09b-gizlilik-ilkemiz.html", "10-iletisim.html"]
@@ -345,7 +356,7 @@ def segment_sayfasi(meta, govde_md, yazilar):
     <p class="ozet">{e(meta["lede"])}</p>
     <div class="seg-cta">
       <a class="btn btn-a" href="/iletisim/">Durum analizi talep et</a>
-      <a class="btn btn-g" href="/uygunluk-kontrolu/">Uygunluğunuzu kontrol edin</a>
+      {ikinci_cagri(meta["slug"])}
     </div>
   </header>
   <div class="art-body">
@@ -462,7 +473,7 @@ def hizmet_sayfasi(m, yazilar, hizmetler):
     <p class="ozet">{e(m["lede"])}</p>
     <div class="seg-cta">
       <a class="btn btn-a" href="/iletisim/">Durum analizi talep et</a>
-      <a class="btn btn-g" href="/uygunluk-kontrolu/">Uygunluğunuzu kontrol edin</a>
+      {ikinci_cagri(m["slug"])}
     </div>
   </header>
   <section class="urun" aria-label="Kapsam">
@@ -678,7 +689,10 @@ def main():
         ana_sayfa(hizmetler),
         bolum_sayfasi("/uygunluk-kontrolu/", "Teknopark ve Ar-Ge Merkezi Uygunluk Kontrolü",
                       "Dört soruda Teknopark, Ar-Ge Merkezi ve Tasarım Merkezi eşiklerini kontrol edin. Cevaplarınız hiçbir yere gönderilmez, tarayıcınızdan çıkmaz.",
-                      "Uygunluk kontrolü", "uygunluk.html", aktif="Uygunluk"),
+                      "Uygunluk kontrolü", "uygunluk.html"),
+        bolum_sayfasi("/zincir-uyum-taramasi/", "Zincir Uyum Taraması: Proje, Sözleşme, Fatura ve İstisna",
+                      "Teknoparktaki şirketler için sekiz soruda proje, müşteri sözleşmesi, fatura, muhasebe kaydı ve istisna hesabı arasındaki zinciri tarayın. Cevaplarınız tarayıcınızdan çıkmaz.",
+                      "Zincir uyum taraması", "zincir-tarama.html", aktif="Uyum taraması"),
         hakkimizda(),
         bolum_sayfasi("/iletisim/", "İletişim: Durum Analizi Talep Edin",
                       "Teknopark, Ar-Ge ve Tasarım Merkezi ile teşvik mevzuatı konusunda durum analizi talep edin. Ritim İstanbul, Maltepe. İki iş günü içinde dönüş.",
