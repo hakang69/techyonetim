@@ -261,3 +261,28 @@ h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; color: var(--tex
 .tablo td strong { color: var(--text); font-weight: 600; }
 .tablo td:first-child { min-width: 128px; }
 .tablo td:last-child { min-width: 96px; }
+
+
+/* ==========================================================================
+   Tech Yönetim — Öneri B renk düzeni ve logo (karar 03.12.2026)
+   /assets/site.css dosyasının EN SONUNA eklenir. Başka kural değişmez.
+   ========================================================================== */
+:root {
+  --accent: #16233A;      /* eski #1e4a7a mavi: bağlantı, aktif menü, rakam, "Sonra" kartı artık lacivert */
+  --tan: #7F6439;         /* eski #8a5a3c: haplar ve rol etiketleri, logo altınının koyusu */
+  --tan-soft: #F3EDE3;    /* eski #f4ece4 */
+  --faint: #5C6B82;       /* eski #8695ac: küçük yazıda 2,6–3,0:1 idi; şimdi açık zeminlerde ≥ 4,6:1 (karar 03.12.2026) */
+}
+
+/* Başlıklardaki vurgulu kelimeler: HTML'de style="color:var(--accent)" ile işaretli span'ler */
+h1 span[style*="--accent"], h2 span[style*="--accent"] { color: #9A7744 !important; }
+
+/* Bölüm etiketleri. !important YOK: koyu zemindeki .ilke .eyebrow (#d9b896) daha özgül olduğu için korunur */
+.eyebrow { color: #7F6439; }
+
+/* Aktif menü: lacivert yazı + logo altını alt çizgi */
+.nav a[aria-current="page"] { color: #16233A; box-shadow: inset 0 -2px 0 #B08D57; }
+
+/* Başlık logosu (satır içi SVG, sitenin kendi fontlarını kullanır) */
+.logo svg { display: block; height: 38px; width: auto; }
+@media (max-width: 860px) { .logo svg { height: 30px; } }

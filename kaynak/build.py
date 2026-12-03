@@ -16,7 +16,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAYNAK = os.path.join(KOK, "kaynak")
 YAYIN = os.path.join(KOK, "public")
 SITE = "https://techyonetim.com"
-MARKA = "Tech Consultancy"
+MARKA = "Tech Yönetim"
 UNVAN = "Tech Yönetim ve Finansal Danışmanlık Hizmetleri Limited Şirketi"
 ADRES = "Cevizli Mah. Zuhal Cad. No: 46E, Ritim İstanbul A5 Blok D:4 Kat:2, 34846 Maltepe / İstanbul"
 TELEFON = "+90 535 573 02 69"
@@ -132,7 +132,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 <!--email_off-->
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="/">TECH CONSULTANCY</a>
+    <a class="logo" href="/" aria-label="Tech Yönetim, ana sayfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 863.64 148.32" width="221" height="38" aria-hidden="true" focusable="false"><g transform="translate(0.00 18.60) scale(1.2172)"><rect width="100" height="100" rx="4" fill="#16263F"/><rect x="21" y="23" width="58" height="15" fill="#B08D57"/><rect x="42.5" y="38" width="15" height="41" fill="#FFFFFF"/></g><text x="159.72" y="85.00" font-family="'Source Serif 4'" font-weight="600" font-size="100" fill="#16263F" textLength="703.92" lengthAdjust="spacing">TECH YÖNETİM</text><text x="161.72" y="140.32" font-family="'Archivo'" font-weight="500" font-size="34" fill="#4A5568" textLength="697.92" lengthAdjust="spacing">VE FİNANSAL DANIŞMANLIK</text></svg></a>
     <nav class="nav" aria-label="Ana menü">
       {nav_link("/hizmetler/", "Hizmetler")}
       {nav_link("/#surec", "Süreç")}
@@ -149,7 +149,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 </main>
 <footer class="ftr">
   <div class="wrap">
-    <div class="firma"><strong>{MARKA}</strong>{UNVAN}<br>{ADRES}<br>{TELEFON} · <a href="mailto:{EPOSTA}">{EPOSTA}</a></div>
+    <div class="firma"><strong>{UNVAN}</strong><br>{ADRES}<br>{TELEFON} · <a href="mailto:{EPOSTA}">{EPOSTA}</a></div>
     <nav class="kurumsal" aria-label="Kurumsal">
       <a href="/hakkimizda/">Hakkımızda</a>
       <a href="/iletisim/">İletişim</a>
@@ -305,7 +305,7 @@ FIRMA_LD = {
                    "Ar-Ge teşvikleri", "Portal raporlama"],
 }
 SITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "name": MARKA,
-           "alternateName": ["Tech Yönetim", "techyonetim.com"], "url": SITE + "/", "inLanguage": "tr-TR"}
+           "alternateName": ["Tech Consultancy", "techyonetim.com"], "url": SITE + "/", "inLanguage": "tr-TR"}
 
 ANA_SAYFA_PARCALARI = ["01-giris.html", "02-hizmetler.html", "03-surec.html", "04-kim-icin.html", "05-uygunluk-ozet.html",
                        "06-tesvikler.html", "07-mevzuat.html", "08-rehber.html", "09-danismanlar.html",

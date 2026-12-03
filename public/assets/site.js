@@ -156,7 +156,7 @@ function uygunlukSonucu(S) {
 })();
 
 /* =================================================================
-   İLETİŞİM FORMU — Tech Consultancy
+   İLETİŞİM FORMU — Tech Yönetim
    Web3Forms erişim anahtarınızı tırnakların arasına yapıştırın.
    Anahtar girilmezse form, e-posta uygulamasını açan yedeğe düşer;
    hiçbir talep sessizce kaybolmaz.
@@ -207,7 +207,7 @@ window.__W3F_KEY = "e81f0fe0-5545-4715-a674-ab74153f4ccb";
     }
 
     busy = true; say(btn, "Gönderiliyor…", "#48566d");
-    var payload = { access_key: key, subject: konu, from_name: "Tech Consultancy web sitesi", replyto: d["E-posta"] };
+    var payload = { access_key: key, subject: konu, from_name: "Tech Yönetim web sitesi", replyto: d["E-posta"] };
     for (var k in d) payload[k] = d[k];
 
     fetch("https://api.web3forms.com/submit", {
