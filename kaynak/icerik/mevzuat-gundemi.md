@@ -8,7 +8,7 @@ aciklama: Teknopark ve Ar-Ge teşviklerini etkileyen son değişiklikler: fon ya
 lede: Teknopark ve Ar-Ge teşviklerini etkileyen düzenlemeler son bir yılda arka arkaya değişti. Bu sayfada yürürlükteki değişiklikleri, kimleri etkilediklerini ve önümüzdeki aylarda takip edilmesi gereken tarihleri topluyoruz.
 ilgili: girisim-sermayesi-fonu-yukumlulugu, istisna-ymm-tasdik-raporu, teknopark-uzaktan-calisma-oranlari-2026, teknoparkta-ilk-yil-yukumlulukleri
 cagri: Bu değişikliklerin şirketinize etkisini ve yükümlülük takviminizi birlikte çıkaralım.
-guncelleme: 2026-11-26
+guncelleme: 2026-12-06
 aktif: Mevzuat
 ---
 ## 1. Fon yatırımında eski nitelikli yatırımcı eşikleri
@@ -68,8 +68,6 @@ Ar-Ge ve Tasarım Merkezlerinde ücretlere ilişkin kâğıtlar için damga verg
 **Gayri maddi hak kazançları ve proje bitirme belgesi.** Teknopark firmasının kazancı bir hakkın satışı, devri veya kiralanmasından doğuyorsa istisna, hakkın niteliğine göre patent ya da patente eşdeğer bir belgeye bağlanmasını gerektirir. Yazılımda bu belge telif hakkı tescil belgesidir. Gayri maddi hak geliri ve grup hasılatı belirli eşiklerin altında kalan firmalar, patentlenebilir nitelikteki Ar-Ge ve tasarım kaynaklı haklar için Bakanlıktan alınan proje bitirme belgesiyle yararlanabilir. İstisna, ayrıca nitelikli harcamaların toplam harcamalara oranıyla sınırlanır. Siparişi verenin hak sahibi olduğu sipariş üzerine işler bu kapsamın dışındadır. Tescil şartı yerine getirilmezse vergi, vergi ziyaı cezası uygulanmaksızın gecikme faiziyle birlikte tahsil edilir.
 
 **Dayanak:** 4691 s. Kanun geç. md. 2/2; 2017/10821 s. BKK.
-
-**Teşviklerin süresi.** Teknopark ve Ar-Ge Merkezi teşvikleri 31.12.2028'e kadar uygulanıyor. Uzun vadeli kararlarda bu tarih bir senaryo olarak hesaba katılmalı. Kalem kalem dökümü [teşvikler sayfamızda](/teknopark-tesvikleri/).
 
 ## Önümüzdeki aylar
 

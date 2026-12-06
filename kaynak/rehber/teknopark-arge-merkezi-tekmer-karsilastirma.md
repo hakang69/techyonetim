@@ -9,7 +9,7 @@ kart_basligi: Teknopark, Ar-Ge Merkezi ve TEKMER: Hangisi Size Uygun?
 cagri: Hangi yapının size uygun olduğunu 20 dakikalık ön görüşmede birlikte netleştirelim.
 yazar: Hakan Gümüş
 yayin: 2026-10-23
-guncelleme: 2026-11-17
+guncelleme: 2026-12-06
 ---
 Üçü de "Ar-Ge teşviki" başlığı altında anılıyor ama aynı şey değiller. Seçim, çoğu firmanın sandığı gibi hangisinin daha çok kazandırdığıyla değil, hangisinin şirket yapınıza, gelir modelinize ve ekibinizin nerede çalıştığına uyduğuyla başlıyor. Bu yazı üç yapıyı yan yana koyuyor ve kararı belirleyen asıl farkı gösteriyor.
 
@@ -22,7 +22,7 @@ guncelleme: 2026-11-17
 
 ## Teknopark: 4691 sayılı Kanun
 
-Faaliyeti bir teknoloji geliştirme bölgesinin fiziki sınırları içine taşımanız gerekir. Merkezinizi taşıyabileceğiniz gibi bölgede şube de açabilirsiniz. Karşılığında beş kalemde teşvik alırsınız; süresi 31.12.2028'e kadardır.
+Faaliyeti bir teknoloji geliştirme bölgesinin fiziki sınırları içine taşımanız gerekir. Merkezinizi taşıyabileceğiniz gibi bölgede şube de açabilirsiniz. Karşılığında beş kalemde teşvik alırsınız.
 
 - Bölgedeki Ar-Ge, yazılım ve tasarım faaliyetinden doğan kazanç kurumlar vergisinden istisnadır.
 - Bölgede çalışan Ar-Ge, yazılım ve tasarım personelinin ve Ar-Ge personeli sayısının %10'unu (toplam personeli 15'e kadar olan firmalarda %20'sini) aşmayan destek personelinin bu görevle ilgili ücretleri, gelir vergisi ve damga vergisi açısından teşvik kapsamındadır.

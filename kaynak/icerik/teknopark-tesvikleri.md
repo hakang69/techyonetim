@@ -4,22 +4,22 @@ kirinti: Teknopark teşvikleri
 eyebrow: Teşvik yapısı
 baslik: Teknopark ve Ar-Ge Merkezi Teşvikleri: Hangi Kalem, Hangi Şartla?
 seo_basligi: Teknopark Teşvikleri 2026: Kazanç İstisnası, Stopaj, Sigorta Primi, Damga ve KDV
-aciklama: Teknopark ve Ar-Ge Merkezi teşviklerinin kalem kalem dökümü: kazanç istisnası, gelir vergisi stopaj teşviki, sigorta primi desteği, damga vergisi ve KDV istisnası; sınırlar, şartlar ve süreler.
+aciklama: Teknopark ve Ar-Ge Merkezi teşviklerinin kalem kalem dökümü: kazanç istisnası, gelir vergisi stopaj teşviki, sigorta primi desteği, damga vergisi ve KDV istisnası; sınırlar ve şartlar.
 lede: Ne kadar kazanacağınız personel yapınıza, gelir dağılımınıza ve faaliyet konunuza göre değişir. Hangi kalemlerin etkilendiği, hangi sınıra ve şarta bağlı olduğu ise kanunda bellidir.
 ilgili: teknopark-arge-merkezi-tekmer-karsilastirma, arge-merkezi-kurulum-sartlari, teknopark-uzaktan-calisma-oranlari-2026, girisim-sermayesi-fonu-yukumlulugu
 cagri: Teşviklerin şirketiniz için ne ifade ettiğini personel yapınız ve gelir dağılımınız üzerinden birlikte hesaplayalım.
-guncelleme: 2026-11-17
+guncelleme: 2026-12-06
 aktif: Mevzuat
 ---
 ## Teknoparkta beş kalem
 
-| Kalem | Kapsam | Sınır ve şart | Süre |
-|---|---|---|---|
-| **Kazanç istisnası** | Münhasıran bölgedeki yazılım, tasarım ve Ar-Ge faaliyetinden elde edilen kazanç | Kapsam dışı gelir ve giderlerin ayrıştırılması; gayri maddi hak satışı, devri veya kiralamasında ayrıca tescil ya da belge | 31.12.2028 |
-| **Gelir vergisi stopaj teşviki** | Bölgede çalışan Ar-Ge, tasarım ve destek personelinin bu görevle ilgili ücretleri | Ücretin brüt asgari ücretin 40 katını aşmayan kısmı; asgari ücret istisnasından sonra kalan vergi terkin edilir | 31.12.2028 |
-| **Damga vergisi istisnası** | Aynı ücretlere ilişkin kâğıtlar | Brüt asgari ücretin 40 katını aşmayan kısım | 31.12.2028 |
-| **Sigorta primi desteği** | Aynı personelin ücretleri | İşveren hissesinin yarısı Hazine ve Maliye Bakanlığı bütçesinden karşılanır | Ücret teşvikiyle birlikte |
-| **KDV istisnası** | Bölgede üretilen ve kanunda sayılan uygulama yazılımlarının teslim ve hizmetleri | Yüklenilen KDV indirilebilir; indirimle giderilemeyen kısım iade edilmez | Kazanç istisnası süresince |
+| Kalem | Kapsam | Sınır ve şart |
+|---|---|---|
+| **Kazanç istisnası** | Münhasıran bölgedeki yazılım, tasarım ve Ar-Ge faaliyetinden elde edilen kazanç | Kapsam dışı gelir ve giderlerin ayrıştırılması; gayri maddi hak satışı, devri veya kiralamasında ayrıca tescil ya da belge |
+| **Gelir vergisi stopaj teşviki** | Bölgede çalışan Ar-Ge, tasarım ve destek personelinin bu görevle ilgili ücretleri | Ücretin brüt asgari ücretin 40 katını aşmayan kısmı; asgari ücret istisnasından sonra kalan vergi terkin edilir |
+| **Damga vergisi istisnası** | Aynı ücretlere ilişkin kâğıtlar | Brüt asgari ücretin 40 katını aşmayan kısım |
+| **Sigorta primi desteği** | Aynı personelin ücretleri | İşveren hissesinin yarısı Hazine ve Maliye Bakanlığı bütçesinden karşılanır |
+| **KDV istisnası** | Bölgede üretilen ve kanunda sayılan uygulama yazılımlarının teslim ve hizmetleri | Yüklenilen KDV indirilebilir; indirimle giderilemeyen kısım iade edilmez |
 
 Teşvikin büyüklüğünü kavramak için genel oranlara bakmak yeterlidir: kurumlar vergisi %25, ücretlerde gelir vergisi tarifesi %15 ile %40 arası, ücret ödemelerinde damga vergisi binde 7,59, KDV'nin genel oranı %20.
 
@@ -54,9 +54,5 @@ Yazılımla birlikte satılan donanım, alan adı ve barındırma gibi hizmetler
 Teknoparkta teşvikin büyük kısmını iki kalem belirler: istisna kapsamındaki kazanç ve teşvik kapsamındaki personelin ücretleri. Kârlı bir yazılım şirketinde kazanç istisnası öne çıkar; henüz kâr etmeyen ama büyük bir Ar-Ge ekibi olan bir şirkette ücret teşvikleri ve sigorta primi desteği belirleyicidir. Bu yüzden aynı ölçekteki iki şirket için teşvikin tutarı çok farklı olabilir.
 
 Kısa bir ön kontrol için [uygunluk aracını](/uygunluk-kontrolu/) kullanabilirsiniz. Şirketinize özgü hesap; personel listesi, gelir dağılımı ve projeler üzerinden yapılır.
-
-## Süre: 2028
-
-Teknopark teşvikleri de Ar-Ge ve Tasarım Merkezi teşvikleri de 31.12.2028'e kadar uygulanıyor. Sürenin uzatılıp uzatılmayacağı bugün belli değil. Ofis, yatırım ve işe alım gibi uzun vadeli kararlarda bu tarih bir senaryo olarak hesaba katılmalıdır.
 
 > Dayanak: 4691 s. Teknoloji Geliştirme Bölgeleri Kanunu geç. md. 2; 5746 s. Araştırma, Geliştirme ve Tasarım Faaliyetlerinin Desteklenmesi Hakkında Kanun md. 3, 4 ve 6; 3065 s. KDV Kanunu geç. md. 20; 10766 s. CB Kararı (RG 25.12.2025); 2017/10821 s. BKK.

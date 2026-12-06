@@ -254,7 +254,7 @@ h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; color: var(--tex
 
 /* Faz 2: bilgi sayfalarında tablo */
 .tablo { overflow-x: auto; margin: 6px 0 22px; border: 1px solid var(--hair); border-radius: 16px; background: var(--surface); }
-.tablo table { min-width: 620px; font-size: 14px; line-height: 1.5; }
+.tablo table { width: 100%; min-width: 560px; font-size: 14px; line-height: 1.5; }
 .tablo th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 12px 14px; background: var(--wash); border-bottom: 1px solid var(--hair); }
 .tablo td { padding: 12px 14px; vertical-align: top; color: var(--muted); border-top: 1px solid var(--hair); }
 .tablo tbody tr:first-child td { border-top: 0; }

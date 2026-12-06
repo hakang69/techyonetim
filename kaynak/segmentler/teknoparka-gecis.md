@@ -15,13 +15,13 @@ urun_cikti: Karar raporu: önerilen yapı, beklenen etki, yükümlülük takvimi
 urun_sure: İki hafta
 ilgili: teknopark-arge-merkezi-tekmer-karsilastirma, teknopark-basvurusu-red-nedenleri, teknoparkta-ilk-yil-yukumlulukleri
 cagri: Teknoparkın sizin için doğru yapı olup olmadığını ilk görüşmede birlikte değerlendirelim.
-guncelleme: 2026-11-17
+guncelleme: 2026-12-06
 ---
 Teknopark kararı çoğu zaman bir kira teklifiyle ya da bir tanıdığın "biz geçtik, çok kazandık" cümlesiyle başlar. Oysa doğru soru teknoparkın ne kadar kazandırdığı değil, sizin faaliyetiniz, ekibiniz ve gelir yapınızla ne kazandıracağıdır. Bu sayfa, o soruyu başvurudan önce cevaplamak için bakılması gerekenleri bir araya getiriyor.
 
 ## Teknoparkta neler değişir?
 
-Teknoloji geliştirme bölgesinde yürüttüğünüz Ar-Ge, yazılım ve tasarım faaliyeti beş kalemde teşvikli hâle gelir. Teşviklerin süresi 31.12.2028'e kadardır.
+Teknoloji geliştirme bölgesinde yürüttüğünüz Ar-Ge, yazılım ve tasarım faaliyeti beş kalemde teşvikli hâle gelir.
 
 - **Kurumlar vergisi:** Bölgedeki Ar-Ge, yazılım ve tasarım faaliyetinden doğan kazanç istisnadır.
 - **Ücretler:** Bölgede çalışan Ar-Ge, yazılım ve tasarım personelinin ve sınırlı sayıda destek personelinin bu görevle ilgili ücretleri gelir vergisi ve damga vergisi açısından teşvik kapsamındadır.
