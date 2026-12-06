@@ -9,7 +9,7 @@ kart_basligi: Ar-Ge Merkezi Kurulum Şartları: Personel Eşiği ve Destekler
 cagri: Personel yapınız eşiği karşılıyor mu, ön değerlendirme yapalım.
 yazar: Hakan Gümüş
 yayin: 2026-10-23
-guncelleme: 2026-11-16
+guncelleme: 2026-12-06
 ---
 Ar-Ge Merkezi, 5746 sayılı Kanun kapsamında firmanın kendi tesisi içinde ayrı bir birim olarak kurulan ve Sanayi ve Teknoloji Bakanlığınca belgelendirilen yapıdır. Teknoparkın aksine taşınma gerektirmez; buna karşılık bir personel eşiği ve kurulması gereken bir yönetim düzeni vardır. Bu yazı şartları, destekleri, başvuru sürecini ve belge alındıktan sonra başlayan yükümlülükleri bir arada anlatıyor.
 
@@ -34,10 +34,10 @@ Belgeyi personel sayısı tek başına getirmez. Bakanlık şunlara bakar:
 ## Sağlanan destekler
 
 - **Ar-Ge indirimi:** Ar-Ge ve tasarım harcamalarının tamamı kurum kazancından indirilir. Belirlenen ölçütlerde, harcamanın önceki yıla göre artış tutarının %50'si ilave olarak indirilebilir. Kazancın yetersiz kaldığı yıllarda indirilemeyen tutar sonraki dönemlere devreder.
-- **Gelir vergisi stopaj teşviki:** Doktoralı veya temel bilimlerde yüksek lisanslı personelde %95, yüksek lisanslı veya temel bilimlerde lisans mezunu personelde %90, diğer personelde %80.
+- **Gelir vergisi stopaj teşviki:** Doktoralı veya desteklenecek program alanlarında (matematik, fizik, kimya, biyoloji ve Bakanlıkça belirlenen diğer programlar) yüksek lisanslı personelde %95, yüksek lisanslı veya bu alanlarda lisans mezunu personelde %90, diğer personelde %80.
 - **Sigorta primi desteği:** İşveren hissesinin yarısı bütçeden karşılanır.
 - **Damga vergisi ve gümrük vergisi istisnası:** Kapsamdaki kağıtlar ve Ar-Ge faaliyetinde kullanılacak ithalat için.
-- **Temel bilimler desteği:** Temel bilimler alanında en az lisans derecesine sahip Ar-Ge personeli için iki yıl süreyle brüt asgari ücret tutarında destek.
+- **Desteklenecek program alanları desteği:** Bu alanlarda en az lisans derecesine sahip Ar-Ge personeli için iki yıl süreyle brüt asgari ücret tutarında destek (eski adıyla temel bilimler desteği).
 
 Ar-Ge indirimi, 2025'te başlayan yurt içi asgari kurumlar vergisi hesabında da matrahtan düşülebilen indirimler arasında yer alır. Asgari vergi, merkezin vergi etkisini bu yüzden ortadan kaldırmaz.
 

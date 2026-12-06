@@ -4,14 +4,14 @@ harf: A
 slug: teknopark-arge-tasarim-merkezi
 kart_basligi: Teknopark, Ar-Ge ve Tasarım Merkezi
 kart_aciklama: Şirketinizin Teknopark, Ar-Ge Merkezi, Tasarım Merkezi veya TEKMER'den hangisine uygun olduğunu belirliyor; **başvuru ve geçiş sürecini birlikte yürütüyoruz.**
-kart_maddeler: Uygunluk değerlendirmesi ve model seçimi | Proje kurgusu ve başvuru dosyası | Değerlendirme sürecinin takibi | Kabul sonrası kurulum: proje kodları, puantaj, gider dağıtım anahtarı | Temel bilimler desteği başvuruları
+kart_maddeler: Uygunluk değerlendirmesi ve model seçimi | Proje kurgusu ve başvuru dosyası | Değerlendirme sürecinin takibi | Kabul sonrası kurulum: proje kodları, puantaj, gider dağıtım anahtarı | Desteklenecek program alanları desteği başvuruları
 baslik: Teknopark, Ar-Ge Merkezi ve Tasarım Merkezi: Doğru Yapıyı Seçmek ve Başvurmak
 seo_basligi: Teknopark, Ar-Ge Merkezi ve Tasarım Merkezi Başvuru Danışmanlığı
 aciklama: Teknopark, Ar-Ge Merkezi, Tasarım Merkezi ve TEKMER arasında doğru yapının seçimi, proje kurgusu, başvuru dosyası ve kabul sonrası kurulum.
 lede: Üç yapı farklı şeyi teşvik eder: teknopark kazancı, Ar-Ge ve Tasarım Merkezi harcamayı. Önce hangisinin şirketinize uyduğunu belirliyor, sonra başvuruyu ve geçişi birlikte yürütüyoruz.
 ilgili: teknopark-arge-merkezi-tekmer-karsilastirma, arge-merkezi-kurulum-sartlari, teknopark-basvurusu-red-nedenleri, teknoparkta-ilk-yil-yukumlulukleri
 cagri: Hangi yapının şirketinize uyduğunu ve ne kazandıracağını birlikte değerlendirelim.
-guncelleme: 2026-11-17
+guncelleme: 2026-12-06
 ---
 ## İlk soru: hangi yapı?
 
@@ -39,6 +39,6 @@ Başvuru bir proje, sürdürmek bir sistemdir. Kabul yazısı geldiğinde kurulm
 
 İlk yılın takvimini [bu yazıda](/rehber/teknoparkta-ilk-yil-yukumlulukleri/) anlattık. Kurulumdan sonra işin her ay yürütülmesi [portal raporlama ve teşvik operasyonu](/hizmetler/portal-raporlama/) hizmetimizin konusudur.
 
-## Temel bilimler desteği
+## Desteklenecek program alanları desteği
 
-Temel bilimler alanında en az lisans derecesine sahip Ar-Ge personeli için, ücretin bir kısmının belirli bir süre kamu bütçesinden karşılandığı ayrı bir destek vardır. Başvurusu ve takibi ayrı bir iştir; bu yüzden işe alım planı yapılırken değerlendirilmesi gerekir.
+Desteklenecek program alanlarında (matematik, fizik, kimya, biyoloji ve Bakanlıkça belirlenen diğer programlar) en az lisans derecesine sahip Ar-Ge personeli için, ücretin bir kısmının belirli bir süre kamu bütçesinden karşılandığı ayrı bir destek vardır; 2021'e kadar adı temel bilimler desteğiydi. Başvurusu ve takibi ayrı bir iştir; bu yüzden işe alım planı yapılırken değerlendirilmesi gerekir.

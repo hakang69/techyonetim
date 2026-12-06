@@ -37,7 +37,7 @@ Asgari personel şartı yoktur; tek kişilik bir yazılım firması da girebilir
 Kendi tesisinizde kalırsınız, taşınmazsınız. Karşılığında bir personel eşiği vardır: Ar-Ge Merkezi için asgari 15 tam zaman eşdeğer Ar-Ge personeli gerekir; otomotiv (NACE 29.10) ile ulaştırma araçları imalatında (30.30, 30.40, 30.99) bu sayı 30'dur. Tasarım Merkezi için eşik 10 personeldir. Merkezin ayrı bir birim olarak örgütlenmesi ve Sanayi ve Teknoloji Bakanlığınca belgelendirilmesi gerekir.
 
 - Ar-Ge ve tasarım harcamalarının tamamı kurum kazancından indirilir; belirlenen ölçütlerde harcama artışının %50'si ilave olarak indirilebilir.
-- Ücretlerde gelir vergisi stopaj teşviki: doktoralı veya temel bilimlerde yüksek lisanslı personelde %95, yüksek lisanslı veya temel bilimlerde lisans mezunu personelde %90, diğer personelde %80.
+- Ücretlerde gelir vergisi stopaj teşviki: doktoralı veya desteklenecek program alanlarında (matematik, fizik, kimya, biyoloji ve Bakanlıkça belirlenen diğer programlar) yüksek lisanslı personelde %95, yüksek lisanslı veya bu alanlarda lisans mezunu personelde %90, diğer personelde %80.
 - Sigorta primi işveren hissesinin yarısı bütçeden karşılanır.
 - Damga vergisi ve gümrük vergisi istisnası.
 

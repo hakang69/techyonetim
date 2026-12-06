@@ -12,7 +12,7 @@ aciklama: Teknopark ve Ar-Ge Merkezi firmaları için aylık portal kayıtları,
 lede: Teknoparka ya da Ar-Ge Merkezine girmek bir kez yapılır; portal bildirimi, puantaj ve muafiyet raporları ise her ay tekrarlanır. Bu işi her ay aynı düzenle yürütüyoruz.
 ilgili: teknoparkta-ilk-yil-yukumlulukleri, teknopark-uzaktan-calisma-oranlari-2026
 cagri: Aylık raporlama ve puantaj düzeninizi birlikte gözden geçirelim.
-guncelleme: 2026-11-17
+guncelleme: 2026-12-06
 ---
 ## Her ay ne yapılıyor?
 
@@ -33,7 +33,7 @@ Bordroyu ve beyannameleri şirketinizin mali müşaviri ya da bordro ekibi hazı
 - **Sınıflandırma:** Her personelin Ar-Ge, yazılım, tasarım, destek ya da kapsam dışı personel olarak, görev tanımıyla uyumlu biçimde sınıflandırılması.
 - **Destek personeli sınırı:** Destek personelinin ücret teşviki, Ar-Ge personeli sayısının %10'unu (teknoparkta toplam personeli 15'e kadar olan firmalarda %20'sini) aşmayan kısım için geçerlidir. İdari kadro büyürken bu oran sessizce aşılabilir.
 - **Uzaktan çalışma:** 2026 için bölge ve merkez dışında geçirilen sürelerde oran bilişim personelinde %100, diğer personelde %75'tir. Bilişim personeli ayrımı bordroyu doğrudan etkiler; ayrıntısı [bu yazıda](/rehber/teknopark-uzaktan-calisma-oranlari-2026/).
-- **İşe alım planı:** Temel bilimler mezunu ya da lisansüstü dereceli personel istihdamının teşvike etkisi. Ar-Ge Merkezlerinde stopaj teşviki oranı personelin eğitim düzeyine göre değişir.
+- **İşe alım planı:** Desteklenecek program alanlarından (matematik, fizik, kimya, biyoloji ve Bakanlıkça belirlenen diğer programlar) mezun ya da lisansüstü dereceli personel istihdamının teşvike etkisi. Ar-Ge Merkezlerinde stopaj teşviki oranı personelin eğitim düzeyine göre değişir.
 - **Ortaklar ve yöneticiler:** Görev tanımı ve fiili çalışmayla desteklenmeyen Ar-Ge personeli bildirimi, incelemede ilk sorulan konulardandır.
 
 ## Neden sürekli bir program?
