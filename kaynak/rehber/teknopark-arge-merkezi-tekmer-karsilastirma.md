@@ -22,7 +22,7 @@ guncelleme: 2026-12-06
 
 ## Teknopark: 4691 sayılı Kanun
 
-Faaliyeti bir teknoloji geliştirme bölgesinin fiziki sınırları içine taşımanız gerekir. Merkezinizi taşıyabileceğiniz gibi bölgede şube de açabilirsiniz. Karşılığında beş kalemde teşvik alırsınız.
+Faaliyeti bir teknoloji geliştirme bölgesinin fiziki sınırları içine taşımanız gerekir. Merkezinizi taşıyabileceğiniz gibi bölgede şube de açabilirsiniz. Karşılığında vergi ve sigorta primi teşviklerinden yararlanırsınız.
 
 - Bölgedeki Ar-Ge, yazılım ve tasarım faaliyetinden doğan kazanç kurumlar vergisinden istisnadır.
 - Bölgede çalışan Ar-Ge, yazılım ve tasarım personelinin ve Ar-Ge personeli sayısının %10'unu (toplam personeli 15'e kadar olan firmalarda %20'sini) aşmayan destek personelinin bu görevle ilgili ücretleri, gelir vergisi ve damga vergisi açısından teşvik kapsamındadır.

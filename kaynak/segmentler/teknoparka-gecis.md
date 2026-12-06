@@ -21,7 +21,7 @@ Teknopark kararı çoğu zaman bir kira teklifiyle ya da bir tanıdığın "biz 
 
 ## Teknoparkta neler değişir?
 
-Teknoloji geliştirme bölgesinde yürüttüğünüz Ar-Ge, yazılım ve tasarım faaliyeti beş kalemde teşvikli hâle gelir.
+Teknoloji geliştirme bölgesinde yürüttüğünüz Ar-Ge, yazılım ve tasarım faaliyeti başlıca şu kalemlerde teşvikli hâle gelir.
 
 - **Kurumlar vergisi:** Bölgedeki Ar-Ge, yazılım ve tasarım faaliyetinden doğan kazanç istisnadır.
 - **Ücretler:** Bölgede çalışan Ar-Ge, yazılım ve tasarım personelinin ve sınırlı sayıda destek personelinin bu görevle ilgili ücretleri gelir vergisi ve damga vergisi açısından teşvik kapsamındadır.
