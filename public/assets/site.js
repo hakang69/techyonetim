@@ -563,3 +563,135 @@ function ztCevapMetni(q, a) {
   var alanlar = document.querySelector('[data-r="fields"]');
   if (alanlar) alanlar.parentNode.insertBefore(not, alanlar);
 })();
+
+/* =================================================================
+   ANA SAYFA · ZİNCİR TARAMASI SAHNESİ — örnek senaryo döngüsü.
+   Yalnız görseldir: veri toplamaz, saklamaz, dışarı istek atmaz.
+   Bölüm ekranda değilse ya da sekme gizliyse durur; hareket azaltıldıysa özet sabit kalır.
+   ================================================================= */
+(function () {
+  var kok = document.getElementById("zt-sahne");
+  if (!kok) return;
+  var sahne = kok.querySelector(".zs-sahne"), svg = document.getElementById("zs-hat"), dugum = document.getElementById("zs-dugum"),
+      alt = document.getElementById("zs-alt"), dosya = document.getElementById("zs-dosya"), alanlar = document.getElementById("zs-alanlar"),
+      kart = document.getElementById("zs-kart"), kartB = document.getElementById("zs-kart-b"), kartM = document.getElementById("zs-kart-m");
+  var satirlar = [].slice.call(kok.querySelectorAll(".zs-satir"));
+  var NS = "http://www.w3.org/2000/svg";
+  var DURUM = { iyi: "İşaret yok", dikkat: "Dikkat", kopuk: "Kopukluk" };
+  var SAHNELER = [
+    { g: 1, d: "iyi", from: "İş modeli", to: "onaylı proje", dosya: "portal_proje_kayitlari.pdf",
+      alan: [["Satılan iş", "Kurumsal yazılım lisansı"], ["Onaylı proje", "Kapsamında"]],
+      m: "Satılan iş, onaylı projenin tanımıyla örtüşüyor.", alt: "Satılan iş onaylı projenin kapsamında." },
+    { g: 2, d: "dikkat", from: "Onaylı proje", to: "müşteri sözleşmesi", dosya: "musteri_sozlesmesi.pdf",
+      alan: [["Bağlı proje", "Yazılı"], ["İşin yapılacağı yer", "Yazılı değil"]],
+      m: "Sözleşme işin nerede yapılacağını yazmıyor.", alt: "Sözleşmede eksik bir hüküm var: kopukluk değil, dikkat." },
+    { g: 3, d: "kopuk", from: "Müşteri sözleşmesi", to: "fatura", dosya: "satis_faturasi.pdf",
+      alan: [["Fatura tarihi", "Proje bitişinden sonra"], ["Bedel", "Tek kalem, ayrıştırılmamış"]],
+      m: "Fatura proje süresinin dışında kesilmiş.", alt: "Fatura, sözleşme ve proje süresiyle örtüşmüyor." },
+    { g: 4, d: "iyi", from: "Fatura", to: "muhasebe kaydı", dosya: "muavin_proje_kodlari.xlsx",
+      alan: [["Proje kodu", "Gelir ve giderde var"], ["Dağıtım anahtarı", "Yazılı, her dönem aynı"]],
+      m: "Fatura muhasebede doğru projeye kaydedilmiş.", alt: "Kayıt ile fatura birbirini doğruluyor." },
+    { g: 5, d: "dikkat", from: "Muhasebe kaydı", to: "istisna beyanı", dosya: "istisna_hesap_tablosu.xlsx",
+      alan: [["Kapsam dışı gelir", "Ayrıştırılmış"], ["Dönem raporları", "Biri gecikmiş"]],
+      m: "Gecikmiş dönem raporu hesabın dayanağını zayıflatıyor.", alt: "İstisna hesabının dayanağında bir eksik var." },
+    { ozet: true, dosya: "tarama_ozeti", alan: [["Kopukluk", "1 aralık"], ["Dikkat", "2 aralık"]],
+      b: "Tarama tamamlandı", m: "Öncelikli kontrol: Fatura ve sözleşme.", alt: "Önce kopuk aralığı, sonra dikkat gerektirenleri ele alın." }
+  ];
+  var yollar = [], etkin = null, nokta = null, sira = 0, zaman = null, bekleyen = null, gorunur = false, basladi = false, aktifG = -1;
+  var hareketsiz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function ciz() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    etkin = null; nokta = null;
+    if (getComputedStyle(svg).display === "none") return;
+    var k = sahne.getBoundingClientRect(), d = dugum.getBoundingClientRect();
+    if (!k.width) return;
+    var x1 = d.right - k.left + 10, y1 = d.top + d.height / 2 - k.top;
+    svg.setAttribute("viewBox", "0 0 " + k.width + " " + k.height);
+    yollar = satirlar.map(function (s) {
+      var r = s.getBoundingClientRect(), x2 = r.left - k.left - (s.classList.contains("zs-on") ? 10 : 0), y2 = r.top + r.height / 2 - k.top;
+      var mx = Math.round(x1 + (x2 - x1) * 0.45);
+      var yol = "M" + x1 + " " + y1 + " H" + mx + " V" + y2 + " H" + (x2 - 2);
+      var p = document.createElementNS(NS, "path"); p.setAttribute("d", yol); svg.appendChild(p);
+      return yol;
+    });
+    etkin = document.createElementNS(NS, "path"); etkin.setAttribute("class", "zs-etkin"); etkin.style.opacity = "0"; svg.appendChild(etkin);
+    if (aktifG >= 0) yolAc(aktifG, etkin.getAttribute("data-durum") || "tara", true);
+  }
+
+  function yolAc(i, durum, aniden) {
+    if (!etkin || !yollar[i]) return;
+    etkin.setAttribute("d", yollar[i]); etkin.setAttribute("data-durum", durum); etkin.style.opacity = "1";
+    var uzunluk = etkin.getTotalLength();
+    etkin.style.strokeDasharray = uzunluk; etkin.style.transition = "none"; etkin.style.strokeDashoffset = aniden ? 0 : uzunluk;
+    etkin.getBoundingClientRect();
+    etkin.style.transition = ""; etkin.style.strokeDashoffset = 0;
+    if (nokta) nokta.remove();
+    if (!aniden && durum === "tara") {
+      nokta = document.createElementNS(NS, "circle"); nokta.setAttribute("r", "4"); nokta.setAttribute("fill", "#B08D57");
+      var hareket = document.createElementNS(NS, "animateMotion");
+      hareket.setAttribute("dur", "1.1s"); hareket.setAttribute("repeatCount", "indefinite"); hareket.setAttribute("path", yollar[i]);
+      nokta.appendChild(hareket); svg.appendChild(nokta);
+      try { hareket.beginElement(); } catch (e) {}
+    }
+  }
+  function yolKapat() { if (etkin) etkin.style.opacity = "0"; if (nokta) { nokta.remove(); nokta = null; } aktifG = -1; }
+
+  function yumusak(el, fn) { el.classList.add("zs-soluk"); setTimeout(function () { fn(); el.classList.remove("zs-soluk"); }, 180); }
+  function metin(el, t) { yumusak(el, function () { el.textContent = t; }); }
+  function alanYaz(liste) {
+    yumusak(alanlar, function () {
+      alanlar.innerHTML = liste.map(function (a) { return "<div><dt>" + a[0] + "</dt><dd>" + a[1] + "</dd></div>"; }).join("");
+    });
+  }
+  function kartYaz(d, b, m) { kart.setAttribute("data-durum", d); kartB.textContent = b; kartM.textContent = m; }
+  function sifirla() { satirlar.forEach(function (s) { s.removeAttribute("data-durum"); s.classList.remove("zs-on"); }); yolKapat(); }
+
+  function calisabilir() { return gorunur && !document.hidden; }
+  function zamanla(fn, ms) {
+    clearTimeout(zaman);
+    zaman = setTimeout(function () { if (!calisabilir()) { bekleyen = fn; return; } fn(); }, ms);
+  }
+  function surdur() { if (calisabilir() && bekleyen) { var f = bekleyen; bekleyen = null; f(); } }
+
+  function oynat() {
+    var s = SAHNELER[sira];
+    if (s.ozet) {
+      satirlar.forEach(function (x) { x.classList.remove("zs-on"); });
+      yolKapat(); dugum.setAttribute("data-durum", "ozet");
+      metin(alt, s.alt); metin(dosya, s.dosya); alanYaz(s.alan); kartYaz("ozet", s.b, s.m);
+      zamanla(function () { sira = 0; sifirla(); zamanla(oynat, 700); }, 4600);
+      return;
+    }
+    var satir = satirlar[s.g - 1];
+    satirlar.forEach(function (x) { x.classList.remove("zs-on"); });
+    satir.setAttribute("data-durum", "tara"); satir.classList.add("zs-on"); satir.querySelector(".zs-durum").textContent = "Taranıyor";
+    aktifG = s.g - 1; dugum.setAttribute("data-durum", "tara");
+    metin(alt, s.from + " ile " + s.to + " karşılaştırılıyor."); metin(dosya, s.dosya); alanYaz(s.alan);
+    kartYaz("tara", "Taranıyor", s.from + " ile " + s.to + " karşılaştırılıyor.");
+    yolAc(aktifG, "tara");
+    zamanla(function () {
+      satir.setAttribute("data-durum", s.d); satir.querySelector(".zs-durum").textContent = DURUM[s.d];
+      dugum.setAttribute("data-durum", s.d);
+      if (etkin) etkin.setAttribute("data-durum", s.d);
+      if (nokta) { nokta.remove(); nokta = null; }
+      metin(alt, s.alt); kartYaz(s.d, DURUM[s.d], s.m);
+      zamanla(function () { sira = (sira + 1) % SAHNELER.length; oynat(); }, 2700);
+    }, 1500);
+  }
+
+  var bekle;
+  window.addEventListener("resize", function () { clearTimeout(bekle); bekle = setTimeout(ciz, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ciz);
+  ciz();
+  if (hareketsiz) return;
+
+  document.addEventListener("visibilitychange", surdur);
+  function baslat() { if (basladi) return; basladi = true; sira = 0; sifirla(); zamanla(oynat, 500); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (kayitlar) {
+      gorunur = kayitlar[0].isIntersecting;
+      if (gorunur) { if (!basladi) baslat(); else surdur(); }
+    }, { threshold: 0.35 }).observe(kok);
+  } else { gorunur = true; baslat(); }
+})();

@@ -5,5 +5,45 @@
       <p class="lede">Teknoparktaysanız istisna; onaylı proje, müşteri sözleşmesi, fatura, muhasebe kaydı ve istisna hesabının birbirini doğrulamasına dayanır. Sekiz soruda zinciri tarayın, hangi aralıkta kopukluk olabileceğini ve nedenini görün. Tarama puan ya da kazanç rakamı vermez.</p>
 
       <p style="margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center;"><a class="btn btn-p" href="/zincir-uyum-taramasi/">Sekiz soruda tarayın →</a><a class="kart-link" style="margin-top: 0;" href="/uygunluk-kontrolu/">Henüz teknoparkta değil misiniz? Dört soruda eşik kontrolü</a></p>
+
+      <div class="zs" id="zt-sahne" role="img" aria-label="Örnek zincir taraması: beş aralık sırayla taranır ve her biri İşaret yok, Dikkat ya da Kopukluk olarak işaretlenir.">
+        <div class="zs-sahne" aria-hidden="true">
+          <svg class="zs-hat" id="zs-hat" xmlns="http://www.w3.org/2000/svg"></svg>
+
+          <div class="zs-merkez">
+            <div class="zs-dugum" id="zs-dugum" data-durum="ozet">
+              <svg class="zs-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <g data-i="tara"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path class="zs-tarama-cizgi" d="M6 12h12"/></g>
+                <g data-i="iyi"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></g>
+                <g data-i="dikkat"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5.6M12 16.3v.2"/></g>
+                <g data-i="kopuk"><path d="M10.6 4.6 3.2 17.4A1.6 1.6 0 0 0 4.6 19.8h14.8a1.6 1.6 0 0 0 1.4-2.4L13.4 4.6a1.6 1.6 0 0 0-2.8 0z"/><path d="M12 9.4v4.4M12 16.6v.2"/></g>
+                <g data-i="ozet"><path d="M9.5 7h10M9.5 12h10M9.5 17h10"/><path d="M4 7l1.2 1.2L7.4 6M4 12l1.2 1.2L7.4 11M4 17l1.2 1.2L7.4 16"/></g>
+              </svg>
+            </div>
+            <strong class="zs-ad">Zincir taraması</strong>
+            <p class="zs-alt" id="zs-alt">Önce kopuk aralığı, sonra dikkat gerektirenleri ele alın.</p>
+          </div>
+
+          <ol class="zs-liste" id="zs-liste">
+            <li class="zs-satir" data-g="1" data-durum="iyi"><span class="zs-no">1</span><span class="zs-yol">İş modeli <em>→</em> Onaylı proje</span><span class="zs-durum">İşaret yok</span></li>
+            <li class="zs-satir" data-g="2" data-durum="dikkat"><span class="zs-no">2</span><span class="zs-yol">Onaylı proje <em>→</em> Müşteri sözleşmesi</span><span class="zs-durum">Dikkat</span></li>
+            <li class="zs-satir" data-g="3" data-durum="kopuk"><span class="zs-no">3</span><span class="zs-yol">Müşteri sözleşmesi <em>→</em> Fatura</span><span class="zs-durum">Kopukluk</span></li>
+            <li class="zs-satir" data-g="4" data-durum="iyi"><span class="zs-no">4</span><span class="zs-yol">Fatura <em>→</em> Muhasebe kaydı</span><span class="zs-durum">İşaret yok</span></li>
+            <li class="zs-satir" data-g="5" data-durum="dikkat"><span class="zs-no">5</span><span class="zs-yol">Muhasebe kaydı <em>→</em> İstisna beyanı</span><span class="zs-durum">Dikkat</span></li>
+          </ol>
+
+          <div class="zs-pencere">
+            <div class="zs-pencere-bas"><i></i><i></i><i></i><span id="zs-dosya">tarama_ozeti</span></div>
+            <div class="zs-pencere-govde">
+              <span class="zs-ornek">Örnek tarama</span>
+              <dl class="zs-alanlar" id="zs-alanlar">
+                <div><dt>Kopukluk</dt><dd>1 aralık</dd></div>
+                <div><dt>Dikkat</dt><dd>2 aralık</dd></div>
+              </dl>
+              <div class="zs-kart" id="zs-kart" data-durum="ozet"><strong id="zs-kart-b">Tarama tamamlandı</strong><span id="zs-kart-m">Öncelikli kontrol: Fatura ve sözleşme.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
