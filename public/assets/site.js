@@ -161,7 +161,7 @@ function uygunlukSonucu(S) {
    Anahtar girilmezse form, e-posta uygulamasını açan yedeğe düşer;
    hiçbir talep sessizce kaybolmaz.
    ================================================================= */
-window.__W3F_KEY = "e81f0fe0-5545-4715-a674-ab74153f4ccb";
+window.__W3F_KEY = "b66cfd25-1143-45be-97ad-d44d0f086f1c"; /* info@techyonetim.com hesabı, 06.12.2026 */
 (function () {
   var ALICI = "info@techyonetim.com", TEL = "+90 535 573 02 69";
   var busy = false;
