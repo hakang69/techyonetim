@@ -7,6 +7,7 @@ rehber dizinini ve public/sitemap.xml dosyasını üretir. Dış bağımlılığ
 Kullanım:  python3 kaynak/build.py
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -22,6 +23,16 @@ ADRES = "Cevizli Mah. Zuhal Cad. No: 46E, Ritim İstanbul A5 Blok D:4 Kat:2, 348
 TELEFON = "+90 535 573 02 69"
 EPOSTA = "info@techyonetim.com"
 PAYLASIM_GORSELI = SITE + "/og-image.png?v=20261204"
+
+
+def _surum(ad):
+    """public/assets dosyasının içerik özeti: dosya değişince adres değişir, tarayıcı ve CDN eskiyi vermez."""
+    with open(os.path.join(YAYIN, "assets", ad), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:10]
+
+
+CSS_SURUM = _surum("site.css")
+JS_SURUM = _surum("site.js")
 
 
 def e(metin):
@@ -111,7 +122,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 <link rel="icon" href="/favicon.svg?v=20261204" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_SURUM}">
 <meta property="og:type" content="{og_turu}">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="{MARKA}">
@@ -170,7 +181,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
     <div class="telif">© {datetime.date.today().year} {UNVAN} Tüm hakları saklıdır.</div>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={JS_SURUM}" defer></script>
 <!--/email_off-->
 </body>
 </html>
