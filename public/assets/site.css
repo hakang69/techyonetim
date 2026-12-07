@@ -523,15 +523,16 @@ h1 span[style*="--accent"], h2 span[style*="--accent"] { color: #9A7744 !importa
 /* ==========================================================================
    Kurumsal kimlik Sürüm 4.0 (07.12.2026): renkler, logo, alt bilgi
    Kimlik kitabındaki değerler: lacivert #16263F, mat altın #B08D57 (yalnız vurgu: çizgi, şerit, T),
-   açık zemin #F7F5F0, beyaz kart, ince çizgi #DDE3EA, ikincil yazı #536174.
+   site zemini mavi gri #F1F4F8 (kitteki ikincil zemin; Hakan Bey kararı 07.12.2026, açık zemin #F7F5F0 yerine),
+   ikincil bant #E6ECF3 (zeminin bir ton koyusu), beyaz kart, ince çizgi #DDE3EA, ikincil yazı #536174.
    Altın yazıda kullanılmaz (açık zeminde 2,8:1); küçük altın yazı #7F6439, başlık vurgusu #9A7744 kalır.
    ========================================================================== */
-:root { --text: #16263F; --accent: #16263F; --bg: #F7F5F0; --surface: #FFFFFF; --muted: #536174; --hair: #DDE3EA; --wash: #F1F4F8; }
+:root { --text: #16263F; --accent: #16263F; --bg: #F1F4F8; --surface: #FFFFFF; --muted: #536174; --hair: #DDE3EA; --wash: #E6ECF3; }
 html { scroll-padding-top: 108px; }
 .sec { border-bottom-color: var(--hair); }
 tbody tr:nth-child(odd) { background: var(--surface); }
 tbody tr:hover { background: var(--tan-soft); }
-.tablo tbody tr:nth-child(odd) { background: #FAF8F4; }
+.tablo tbody tr:nth-child(odd) { background: #F8FAFC; }
 .num { color: var(--tan); }
 
 /* Başlık: iki katlı ana logo (TECH / Yönetim Danışmanlık), kimlik PDF'indeki vektörden.
