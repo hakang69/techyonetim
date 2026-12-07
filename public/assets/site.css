@@ -1,28 +1,30 @@
-/* techyonetim.com — statik sayfaların ortak stili. Renkler ve yazı tipleri ana sayfayla aynıdır. */
+/* techyonetim.com — statik sayfaların ortak stili. Renkler ve yazı tipleri ana sayfayla aynıdır.
+   Yazı tipleri kurumsal kimlik Sürüm 4.0 (07.12.2026): gövde Open Sans, başlıklar Noto Serif.
+   Dosyalar Google Fonts'tan (SIL Open Font License) alındı ve siteden sunulur; dış kaynak çağrısı yok. */
 
-@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 800; font-stretch: 100%; font-display: swap;
-  src: url("/assets/fonts/archivo-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 800; font-stretch: 100%; font-display: swap;
-  src: url("/assets/fonts/archivo-latin.woff2") format('woff2');
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap;
+  src: url("/assets/fonts/open-sans-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap;
+  src: url("/assets/fonts/open-sans-latin.woff2") format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400 600; font-display: swap;
-  src: url("/assets/fonts/source-serif-4-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400 600; font-display: swap;
-  src: url("/assets/fonts/source-serif-4-latin.woff2") format('woff2');
+@font-face { font-family: 'Noto Serif'; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap;
+  src: url("/assets/fonts/noto-serif-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Noto Serif'; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap;
+  src: url("/assets/fonts/noto-serif-latin.woff2") format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --accent: #1e4a7a; --bg: #f1f5fa; --text: #16233a; --muted: #48566d; --faint: #8695ac;
+  --accent: #1e4a7a; --bg: #f1f5fa; --text: #16263F; --muted: #48566d; --faint: #8695ac;
   --hair: #d7dfea; --wash: #e6eef7; --surface: #ffffff; --tan: #8a5a3c; --tan-soft: #f4ece4;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Archivo', system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Open Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
 a { color: var(--accent); }
 a:hover { color: var(--text); }
-h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; color: var(--text); }
+h1, h2, h3, h4 { font-family: 'Noto Serif', Georgia, serif; color: var(--text); }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
 .narrow { max-width: 760px; margin: 0 auto; }
 
@@ -200,7 +202,7 @@ h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; color: var(--tex
 .cv-govde { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0; }
 .cv-govde > div { padding: 26px 34px 30px; }
 .cv-govde > div + div { border-left: 1px solid var(--hair); }
-.cv h3 { font-size: 12px; font-family: 'Archivo', system-ui, sans-serif; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+.cv h3 { font-size: 12px; font-family: 'Open Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
 .cv h3:not(:first-child) { margin-top: 24px; }
 .cv-is { padding: 12px 0; border-top: 1px solid var(--hair); }
 .cv-is strong { display: block; font-size: 15.5px; color: var(--text); }
@@ -268,7 +270,7 @@ h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; color: var(--tex
    /assets/site.css dosyasının EN SONUNA eklenir. Başka kural değişmez.
    ========================================================================== */
 :root {
-  --accent: #16233A;      /* eski #1e4a7a mavi: bağlantı, aktif menü, rakam, "Sonra" kartı artık lacivert */
+  --accent: #16263F;      /* eski #1e4a7a mavi: bağlantı, aktif menü, rakam, "Sonra" kartı artık lacivert */
   --tan: #7F6439;         /* eski #8a5a3c: haplar ve rol etiketleri, logo altınının koyusu */
   --tan-soft: #F3EDE3;    /* eski #f4ece4 */
   --faint: #5C6B82;       /* eski #8695ac: küçük yazıda 2,6–3,0:1 idi; şimdi açık zeminlerde ≥ 4,6:1 (karar 03.12.2026) */
@@ -281,7 +283,7 @@ h1 span[style*="--accent"], h2 span[style*="--accent"] { color: #9A7744 !importa
 .eyebrow { color: #7F6439; }
 
 /* Aktif menü: lacivert yazı + logo altını alt çizgi */
-.nav a[aria-current="page"] { color: #16233A; box-shadow: inset 0 -2px 0 #B08D57; }
+.nav a[aria-current="page"] { color: #16263F; box-shadow: inset 0 -2px 0 #B08D57; }
 
 /* Başlık logosu (satır içi SVG, sitenin kendi fontlarını kullanır) */
 .logo svg { display: block; height: 38px; width: auto; }
@@ -363,7 +365,7 @@ h1 span[style*="--accent"], h2 span[style*="--accent"] { color: #9A7744 !importa
 .zt-neden > p { font-size: 15px; color: var(--muted); margin: 0; }
 .zt-neden-oge { border-left: 3px solid var(--hair); padding: 2px 0 2px 14px; }
 .zt-neden-oge.dikkat { border-color: var(--zt-dikkat); } .zt-neden-oge.kopuk { border-color: var(--zt-kopuk); }
-.zt-neden-oge h3 { font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; font-weight: 700; line-height: 1.4; margin: 0; }
+.zt-neden-oge h3 { font-family: 'Open Sans', system-ui, sans-serif; font-size: 15px; font-weight: 700; line-height: 1.4; margin: 0; }
 .zt-neden-oge ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
 .zt-neden-oge li { margin: 3px 0; }
 .zt-adim { background: var(--text); color: var(--bg); border-radius: 22px; padding: 26px; align-self: start; }
@@ -381,7 +383,7 @@ h1 span[style*="--accent"], h2 span[style*="--accent"] { color: #9A7744 !importa
 .zt-k.oncelikli { border-color: #B08D57; box-shadow: 0 0 0 3px var(--tan-soft), 0 14px 34px -16px rgba(22,35,58,.14); }
 .zt-k-bas { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; }
 .zt-k-no { width: 42px; height: 42px; border-radius: 6px; background: var(--text); color: #fff; display: grid; place-items: center;
-  font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; box-shadow: inset 0 3px 0 #B08D57; }
+  font-family: 'Noto Serif', Georgia, serif; font-weight: 600; font-size: 19px; box-shadow: inset 0 3px 0 #B08D57; }
 .zt-k h3 { font-size: 19px; font-weight: 600; line-height: 1.25; margin: 0; }
 .zt-k-yol { display: block; font-size: 13px; color: var(--faint); margin-top: 3px; }
 .zt-k-cip { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--tan-soft); color: var(--tan); white-space: nowrap; }
@@ -516,3 +518,37 @@ h1 span[style*="--accent"], h2 span[style*="--accent"] { color: #9A7744 !importa
   .zs-dugum::after, .zs-tarama-cizgi, .zs-satir.zs-on[data-durum="tara"] { animation: none; }
   .zs *, .zs-hat path.zs-etkin { transition: none !important; }
 }
+
+
+/* ==========================================================================
+   Kurumsal kimlik Sürüm 4.0 (07.12.2026): renkler, logo, alt bilgi
+   Kimlik kitabındaki değerler: lacivert #16263F, mat altın #B08D57 (yalnız vurgu: çizgi, şerit, T),
+   açık zemin #F7F5F0, beyaz kart, ince çizgi #DDE3EA, ikincil yazı #536174.
+   Altın yazıda kullanılmaz (açık zeminde 2,8:1); küçük altın yazı #7F6439, başlık vurgusu #9A7744 kalır.
+   ========================================================================== */
+:root { --text: #16263F; --accent: #16263F; --bg: #F7F5F0; --surface: #FFFFFF; --muted: #536174; --hair: #DDE3EA; --wash: #F1F4F8; }
+html { scroll-padding-top: 108px; }
+.sec { border-bottom-color: var(--hair); }
+tbody tr:nth-child(odd) { background: var(--surface); }
+tbody tr:hover { background: var(--tan-soft); }
+.tablo tbody tr:nth-child(odd) { background: #FAF8F4; }
+.num { color: var(--tan); }
+
+/* Başlık: iki katlı ana logo (TECH / Yönetim Danışmanlık), kimlik PDF'indeki vektörden.
+   Kitap dijitalde 180 px genişlik öneriyor; başlıkta 135 px (alt satır okunur), dar ekranda küçülür. */
+@media (min-width: 861px) { .hdr .wrap { height: 88px; } }
+.logo svg { height: 58px; }
+@media (max-width: 860px) { .logo svg { height: 46px; } }
+@media (max-width: 520px) { .logo svg { height: 40px; } }
+@media (max-width: 640px) { .hdr .wrap { padding-top: 10px !important; padding-bottom: 10px !important; } }
+.zt-zincir { top: 108px; }
+.zt-k { scroll-margin-top: 108px; }
+
+/* Noto Serif, Source Serif 4'ten geniş: giriş başlığı aynı satır sayısında kalsın diye küçültüldü (58 → 50 px) */
+[data-r="hero"] h1 { font-size: clamp(32px, 3.7vw, 50px) !important; max-width: 21ch !important; }
+
+/* Alt bilgi: logo, marka cümlesi, unvan, sicil ve MERSİS */
+.ftr-logo { display: inline-block; margin-bottom: 14px; }
+.ftr-logo svg { display: block; height: 52px; width: auto; }
+.ftr .slogan { font-family: 'Noto Serif', Georgia, serif; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text);
+  margin: 0 0 16px; padding-top: 12px; border-top: 1px solid #B08D57; max-width: 26ch; }

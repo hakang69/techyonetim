@@ -22,7 +22,7 @@ UNVAN = "Tech Yönetim ve Finansal Danışmanlık Hizmetleri Limited Şirketi"
 ADRES = "Cevizli Mah. Zuhal Cad. No: 46E, Ritim İstanbul A5 Blok D:4 Kat:2, 34846 Maltepe / İstanbul"
 TELEFON = "+90 535 573 02 69"
 EPOSTA = "info@techyonetim.com"
-PAYLASIM_GORSELI = SITE + "/og-image.png?v=20261204"
+PAYLASIM_GORSELI = SITE + "/og-image.png?v=20261207"
 
 
 def _surum(ad):
@@ -33,6 +33,19 @@ def _surum(ad):
 
 CSS_SURUM = _surum("site.css")
 JS_SURUM = _surum("site.js")
+
+
+def _logo_svg(en, boy):
+    """Kimlik Sürüm 4.0 ana logosu (public/assets/img/logo.svg), satır içi; ekran okuyucu bağlantının adını okur."""
+    with open(os.path.join(YAYIN, "assets", "img", "logo.svg"), encoding="utf-8") as f:
+        s = f.read()
+    return s.replace('<svg xmlns="http://www.w3.org/2000/svg"',
+                     f'<svg xmlns="http://www.w3.org/2000/svg" width="{en}" height="{boy}" aria-hidden="true" focusable="false"', 1)
+
+
+LOGO_SVG = _logo_svg(135, 58)
+LOGO_SVG_ALT = _logo_svg(121, 52)
+SICIL = "İstanbul Ticaret Sicili 49835-5<br>MERSİS 0042036758400010"
 
 
 def e(metin):
@@ -118,10 +131,10 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 <title>{e(baslik)}</title>
 <meta name="description" content="{e(aciklama)}">
 <link rel="canonical" href="{adres}">
-<link rel="icon" href="/favicon.ico?v=20261204" sizes="any">
-<link rel="icon" href="/favicon.svg?v=20261204" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204">
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico?v=20261207" sizes="any">
+<link rel="icon" href="/favicon.svg?v=20261207" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261207">
+<link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={CSS_SURUM}">
 <meta property="og:type" content="{og_turu}">
 <meta property="og:locale" content="tr_TR">
@@ -143,7 +156,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 <!--email_off-->
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Tech Yönetim, ana sayfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 863.64 148.32" width="221" height="38" aria-hidden="true" focusable="false"><g transform="translate(0.00 18.60) scale(1.2172)"><rect width="100" height="100" rx="4" fill="#16263F"/><rect x="21" y="23" width="58" height="15" fill="#B08D57"/><rect x="42.5" y="38" width="15" height="41" fill="#FFFFFF"/></g><text x="159.72" y="85.00" font-family="'Source Serif 4'" font-weight="600" font-size="100" fill="#16263F" textLength="703.92" lengthAdjust="spacing">TECH YÖNETİM</text><text x="161.72" y="140.32" font-family="'Archivo'" font-weight="500" font-size="34" fill="#4A5568" textLength="697.92" lengthAdjust="spacing">VE FİNANSAL DANIŞMANLIK</text></svg></a>
+    <a class="logo" href="/" aria-label="Tech Yönetim, ana sayfa">{LOGO_SVG}</a>
     <nav class="nav" aria-label="Ana menü">
       {nav_link("/hizmetler/", "Hizmetler")}
       {nav_link("/#surec", "Süreç")}
@@ -160,7 +173,7 @@ def sayfa(baslik, aciklama, yol, govde, ek_head="", og_turu="website", aktif="",
 </main>
 <footer class="ftr">
   <div class="wrap">
-    <div class="firma"><strong>{UNVAN}</strong><br>{ADRES}<br>{TELEFON} · <a href="mailto:{EPOSTA}">{EPOSTA}</a></div>
+    <div class="firma"><a class="ftr-logo" href="/" aria-label="Tech Yönetim, ana sayfa">{LOGO_SVG_ALT}</a><p class="slogan">Başlatmak bir proje.<br>Sürdürmek bir sistem.</p><strong>{UNVAN}</strong><br>{ADRES}<br>{TELEFON} · <a href="mailto:{EPOSTA}">{EPOSTA}</a><br>{SICIL}</div>
     <nav class="kurumsal" aria-label="Kurumsal">
       <a href="/hakkimizda/">Hakkımızda</a>
       <a href="/iletisim/">İletişim</a>
@@ -400,7 +413,7 @@ KART_STIL = ("border-radius: 22px; background: var(--surface); padding: 32px 32p
              "box-shadow: rgba(22, 35, 58, 0.04) 0px 1px 2px, rgba(22, 35, 58, 0.16) 0px 14px 34px -16px; "
              "transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), background 0.28s;")
 HARF_STIL = ("display: flex; width: 42px; height: 42px; border-radius: 999px; background: rgb(244, 236, 228); color: rgb(138, 90, 60); "
-             "align-items: center; justify-content: center; font-family: &quot;Source Serif 4&quot;, Georgia, serif; font-size: 20px; "
+             "align-items: center; justify-content: center; font-family: &quot;Noto Serif&quot;, Georgia, serif; font-size: 20px; "
              "line-height: 1; margin-bottom: 18px;")
 
 
